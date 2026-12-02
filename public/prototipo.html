@@ -376,7 +376,7 @@ const S = {
     {n:'Alexa Cozinha',t:'2.4 GHz · fraco',e:'🔊',p:false}
   ],
   pending:true, later:false, trat:[], cctx:{dep:'Suporte técnico',assunto:''}, ccanal:'WhatsApp', chora:'Tarde', equip:'hg', atHome:true, wstep:0, ctr:0, install:false, bigtxt:false, rated:false, price:119.90, change:null, accepted:{v:'2.1',at:'10/03/2026 · 19:42'}, ctab:0, readFull:false,
-  tickets:[{id:'2026113001842',cat:'Visita técnica · Sem conexão',status:'Chamado na agenda do técnico',open:true},{id:'2026110704417',cat:'Financeiro · Dúvida na fatura',open:false,asked:true}],
+  tickets:[{id:'2026113001842',cat:'Visita técnica · Sem conexão',status:'Chamado encaminhado ao técnico',open:true},{id:'2026110704417',cat:'Financeiro · Dúvida na fatura',open:false,asked:true}],
   vencDay:10, phone:'(11) 9 8765-4321', email:'wendell@exemplo.com', notif:{venc:true,falha:true,voltou:true,tec:true,oferta:false}, bio:false, onboarded:false, lockView:false,
   plan:'700 Mega', contractSigned:false
 };
@@ -393,19 +393,19 @@ const SCEN = {
 /* Painel "por quê" — texto que explica cada tela para a diretoria */
 const WHY = {
   login:{tag:'Acesso',t:'Usuário e senha, depois digital ou rosto',p:['No 1º acesso o cliente entra com o usuário e a senha enviados pela Megalink.','Logo depois, o app oferece <b>entrar com digital ou rosto</b>. Nas próximas vezes ele abre a central sem digitar a senha. Quem esquece a senha não liga, e quem entra fácil usa mais.','"Esqueci a senha" e "Não recebeu seu usuário?" resolvem os problemas de acesso sem atendente.'],old:'Hoje: o campo diz só "Login", sem explicar o que é, e é preciso digitar a senha.'},
-  contato:{tag:'Atendimento',t:'Preciso de contato',p:['O cliente <b>não abre chamado</b> e não muda a visita sozinho. Ele explica o problema e a Megalink decide o que fazer.','O pedido chega ao <b>painel interno como tratativa</b>: setor, o que o cliente escreveu, foto (se houver), canal e melhor horário.','A equipe liga ou chama no WhatsApp e, se precisar, abre o chamado no MK.','O cliente acompanha o pedido em Suporte e recebe uma notificação quando alguém assumir.']},
+  contato:{tag:'Atendimento',t:'Preciso de contato',p:['O cliente <b>não escolhe nada</b>: nem setor, nem canal, nem horário. Ele só <b>deixa a mensagem</b> (e uma foto, se quiser).','A mensagem chega ao <b>painel interno como tratativa</b>, com o telefone do cadastro. A equipe direciona ao setor certo e entra em contato.','Se precisar, a equipe abre o chamado no MK.','O cliente acompanha em Suporte: "Aguarde o contato da nossa equipe".']},
   novo:{tag:'Atendimento',t:'Falar com a Megalink',p:['Três setores: <b>Suporte técnico, Financeiro e Atendimento</b>. O cliente pode escolher um assunto ou só o setor.','A mensagem já sai pronta no WhatsApp, e a Megalink pode usar o setor escrito na mensagem para direcionar à fila certa.','Antes do suporte, o app sugere testar a conexão, que resolve muitos casos na hora.']},
   speed:{tag:'Autoatendimento',t:'Teste de velocidade',p:['O cliente mede a velocidade sem baixar outro app, e o resultado vem com explicação.','O texto explica que no Wi-Fi o celular não chega ao plano inteiro. Isso evita a reclamação "contratei 700 e só chega 300".','Se não houver conexão, leva direto ao "Testar conexão".']},
   pagarcpf:{tag:'Voz do cliente',t:'Pagar sem fazer login',p:['A reclamação nº 1 em apps de operadora é <b>não conseguir entrar</b>: código que não chega, senha que não reseta. Quem só quer pagar não pode ficar travado no login.','Só com CPF, mostra a fatura, o PIX e o beneficiário. O nome do titular aparece mascarado por segurança.']},
   cobertura:{tag:'Voz do cliente',t:'Consultar cobertura por CEP',p:['Responde na hora "vocês atendem meu endereço?", para quem quer contratar e para quem vai se mudar.','Quem se muda e não acha a Megalink no novo endereço cancela. Aqui ele já vê que pode levar o plano.'],old:'Simulação: no app real, a consulta usa a base de cobertura da Megalink.'},
   sobre:{tag:'Contatos',t:'Sobre a Megalink e contatos',p:['Todos os canais oficiais num lugar só: WhatsApp, site e redes sociais, com as 13 cidades atendidas e os dados da empresa.','Evita a pergunta "qual é o número de vocês?" e passa confiança.'],old:'Fonte: site megalinkcorp.com.br. Endereços e CNPJ vêm do cadastro público da empresa (confirmar).'},
   contratar:{tag:'Vendas',t:'Quero contratar',p:['Quem ainda não é cliente vê os planos de casa, TV e empresas e as 13 cidades atendidas, e fala direto com vendas no WhatsApp.','Os produtos e o slogan vêm do site da Megalink. Os preços não aparecem no site; no app real viriam do sistema.']},
-  celular:{tag:'Só o app faz',t:'Notificações e ícone na tela do celular',p:['<b>Notificação no celular</b> chega na hora e é de graça. Hoje esses avisos só estão previstos por WhatsApp, e-mail e SMS.','As 4 que tiram atendimento:'],li:['<b>Falha no bairro</b>, com previsão: o cliente não liga para perguntar "caiu aí?".','<b>A internet voltou</b>: fecha o assunto sem o cliente precisar testar ou ligar.','<b>Chamado na agenda do técnico</b>: o cliente sabe que o atendimento está encaminhado.','<b>Fatura chegando</b>, com o PIX a um toque.','<b>Ícone na tela</b>: o cliente abre direto na central, sem procurar link.','Cada notificação abre a tela certa do app.']},
+  celular:{tag:'Só o app faz',t:'Notificações e ícone na tela do celular',p:['<b>Notificação no celular</b> chega na hora e é de graça. Hoje esses avisos só estão previstos por WhatsApp, e-mail e SMS.','As 4 que tiram atendimento:'],li:['<b>Falha no bairro</b>, com previsão: o cliente não liga para perguntar "caiu aí?".','<b>A internet voltou</b>: fecha o assunto sem o cliente precisar testar ou ligar.','<b>Chamado encaminhado ao técnico</b>: o cliente sabe que o atendimento está encaminhado e aguarda o contato.','<b>Fatura chegando</b>, com o PIX a um toque.','<b>Ícone na tela</b>: o cliente abre direto na central, sem procurar link.','Cada notificação abre a tela certa do app.']},
   home:{tag:'Tela inicial inteligente',t:'A home muda conforme a situação',p:['O cliente abre o app por 3 motivos: pagar, internet com problema, ou resolver algo. A home mostra a resposta antes da pergunta.'],li:['<b>Status da conexão</b> no topo: responde "é comigo ou é com vocês?"','<b>Fatura com botão de PIX</b> direto: 1 toque para pagar.','<b>Atalhos</b> para o que mais gera contato: conexão, Wi-Fi, atendimentos, plano, velocidade e mudança.','<b>Oferta contratável</b> em 1 toque, em vez de "entre em contato".','<b>Busca "O que você precisa?"</b>: só 30% das tentativas de achar algo em apps de operadora dão certo (J.D. Power). A busca leva direto à ação.','<b>Seletor de endereço</b> para quem tem mais de um contrato (casa e comércio).','<b>Funciona pelo 4G</b>: é quando a internet de casa cai que o cliente mais abre o app. Mostra os últimos dados salvos.'],old:'Hoje: cabeçalho vazio, banner que manda ligar, nenhuma informação sobre a conexão.'},
   fatura:{tag:'Financeiro',t:'Pagar sem atrito',p:['2ª via é o pedido mais comum em provedores. O PIX que o MK já gera aparece aqui com QR Code e copia e cola, e a confirmação chega em segundos.'],li:['<b>Confirmação de pagamento na hora</b>: evita a ligação "já paguei, por que está bloqueado?".','<b>"Já paguei"</b>: verifica o pagamento ou manda o comprovante ao Financeiro por "Preciso de contato".','<b>"Entenda o valor"</b>: multa, juros e cobrança proporcional explicados.','<b>Beneficiário e CNPJ</b> na tela, contra golpe de PIX falso.','Nota fiscal e histórico.','Mudar o vencimento não é feito pelo cliente: ele pede em "Preciso de contato" e o Financeiro decide.']},
   diag:{tag:'Diferencial',t:'Testar conexão',p:['"Minha internet caiu" é o contato mais caro, porque pode virar visita técnica. Muitos casos se resolvem reiniciando o roteador ou mostrando que o problema é o Wi-Fi da casa.','<b>Como funciona:</b> o status da conexão vem do MK. O reinício é feito pela página local do roteador, com o celular no Wi-Fi de casa, e funciona mesmo quando a internet caiu.'],li:['Falha no bairro → mostra a previsão e não abre nada.','Roteador sem resposta → reiniciar ou tirar da tomada.','Não resolveu → "Preciso de contato", já dizendo que o teste foi feito.']},
   wifi:{tag:'Autoatendimento',t:'Trocar nome e senha do Wi-Fi em casa',p:['Trocar a senha é um pedido frequente e não precisa de técnico.','<b>Como funciona:</b> com o celular no Wi-Fi de casa, o app entra no roteador pelo endereço local (192.168.1.1) e aplica o novo nome e a nova senha. O servidor confere se o celular está mesmo na rede do contrato.','<b>Lista de aparelhos conectados</b>: o cliente vê quem está usando o Wi-Fi e troca a senha se não reconhecer algum.','<b>Roteador preto (Wi-Fi + telefone):</b> troca automática. <b>Mini ONU X11:</b> não tem Wi-Fi; o app ensina a trocar no roteador do cliente e oferece o Ultra Wi-Fi.','<b>Esqueci a senha:</b> o botão WPS do roteador ou um cabo resolvem sem técnico.'],old:'Use o quadro "Equipamento do cliente", à esquerda, para ver os dois aparelhos e o cliente fora de casa.'},
-  suporte:{tag:'Atendimento',t:'Suporte sem chamado aberto pelo cliente',p:['<b>"Preciso de contato"</b> é a ação principal: o cliente explica o problema e a Megalink retorna. O pedido vira uma tratativa no painel interno.','<b>O cliente não abre chamado nem muda a visita sozinho.</b> "Falar sobre a visita", "O técnico não veio" e "O problema voltou" geram um pedido de contato.','<b>Meus atendimentos</b> mostra o que a equipe abriu no MK: protocolo e o status "Chamado na agenda do técnico". O app não mostra dia e horário: a equipe combina com o cliente.','Quem preferir pode chamar no WhatsApp, escolhendo o setor, com a mensagem já pronta.','Aviso de segurança contra o golpe do falso técnico.'],old:'Hoje: o Fale Conosco só leva a ligar ou chamar no WhatsApp, sem nenhuma orientação antes de falar com atendente.'},
+  suporte:{tag:'Atendimento',t:'Suporte simples e direto',p:['<b>Meus atendimentos</b> mostra só o essencial: protocolo, status ("Chamado encaminhado ao técnico") e o próximo passo ("Aguarde o contato").','O cliente <b>não abre chamado, não muda visita e não escolhe nada</b>. Se precisar, toca em "Preciso de contato" e deixa a mensagem.','A equipe da Megalink decide e entra em contato.']},
   novo:{tag:'Atendimento',t:'Abrir chamado por categoria',p:['Categorias fechadas (não texto livre) já direcionam o chamado para a equipe certa e encurtam o tempo de resolução.']},
   conta:{tag:'Conta e plano',t:'Plano, contrato e upgrade',p:['<b>Upgrade em 1 toque</b> é receita direta, sem custo de venda.','Contrato e termos legíveis e baixáveis.','<b>Cancelamento online</b> com oferta de retenção antes de concluir: o RGC da Anatel prevê cancelamento sem depender de atendente. Esconder o botão é risco regulatório; oferecer uma alternativa retém mais.']},
   dados:{tag:'Comunicação',t:'Contato e avisos',p:['Aviso de falha, lembrete de vencimento e confirmação de visita só funcionam se o telefone e o e-mail estiverem certos.','O cliente escolhe o que quer receber. Ofertas ficam desligadas por padrão, para ele não desativar todas as notificações.']},
@@ -499,7 +499,7 @@ function contratoBody(){
 const NOTIS={
  falha:{t:'Falha no seu bairro',m:'Manutenção na rede do Centro. Previsão de volta: 16:30. Não precisa abrir chamado.',w:'14:02',go:()=>{S.scenario='manut';S.tab='home'}},
  voltou:{t:'Sua internet voltou ✔',m:'A manutenção no seu bairro terminou. Se algo ainda não funcionar, toque para testar.',w:'16:24',go:()=>{S.scenario='normal';S.tab='home'}},
- tec:{t:'Chamado na agenda do técnico',m:'Seu chamado entrou na agenda do técnico. Toque para ver os detalhes.',w:'13:51',go:()=>{S.tab='suporte'}},
+ tec:{t:'Chamado encaminhado ao técnico',m:'Aguarde o contato da nossa equipe. Toque para ver os detalhes.',w:'13:51',go:()=>{S.tab='suporte'}},
  fatura:{t:'Sua fatura chegou',m:'Dezembro: R$ 119,90, vence dia 10. Toque para pagar com PIX.',w:'09:00',go:()=>{S.tab='fatura'}}};
 function openNoti(k){const n=NOTIS[k];S.lockView=false;n.go();S.stack=[];if(!S.logged){S.logged=true}render();}
 function lockHTML(){return `<div class="lock" id="lock"><div class="clock">9:41</div><div class="date">segunda-feira, 30 de novembro</div>
@@ -513,7 +513,7 @@ function doLogin(){S.logged=true;render();if(!S.pending)onboard()}
 function bioLogin(){sheet(`<div style="text-align:center"><div class="bio scan">☝</div><h3>Toque no sensor ou olhe para a tela</h3><p class="sub">Entrando com digital ou rosto…</p></div>`,(bg,close)=>{setTimeout(()=>{close();S.logged=true;render();toast('Bem-vindo de volta, Wendell')},1100)})}
 function onboard(){if(S.onboarded)return;S.onboarded=true;setTimeout(()=>{
   sheet(`<div style="text-align:center"><div class="bio">☝</div><h3>Entrar com digital ou rosto?</h3><p class="sub">Na próxima vez você abre a central sem digitar a senha.</p></div><button class="btn" id="y">Ativar</button><button class="btn ghost" id="n">Agora não</button>`,(bg,close)=>{
-   const next=()=>{close();sheet(`<div style="text-align:center"><div class="bio">🔔</div><h3>Receber avisos no celular?</h3><p class="sub">Só o que importa para você:</p></div><div class="list" style="margin-top:6px;font-size:14px"><div class="it">⚠️ Falha no seu bairro</div><div class="it">✅ A internet voltou</div><div class="it">🛠️ Chamado na agenda do técnico</div><div class="it">🧾 Fatura chegando</div></div><button class="btn" id="y2">Permitir notificações</button><button class="btn ghost" id="n2">Agora não</button>`,(b2,c2)=>{b2.querySelector('#y2').onclick=()=>{c2();toast('Notificações ativadas')};b2.querySelector('#n2').onclick=c2})};
+   const next=()=>{close();sheet(`<div style="text-align:center"><div class="bio">🔔</div><h3>Receber avisos no celular?</h3><p class="sub">Só o que importa para você:</p></div><div class="list" style="margin-top:6px;font-size:14px"><div class="it">⚠️ Falha no seu bairro</div><div class="it">✅ A internet voltou</div><div class="it">🛠️ Chamado encaminhado ao técnico</div><div class="it">🧾 Fatura chegando</div></div><button class="btn" id="y2">Permitir notificações</button><button class="btn ghost" id="n2">Agora não</button>`,(b2,c2)=>{b2.querySelector('#y2').onclick=()=>{c2();toast('Notificações ativadas')};b2.querySelector('#n2').onclick=c2})};
    bg.querySelector('#y').onclick=()=>{S.bio=true;toast('Digital ou rosto ativado');next()};bg.querySelector('#n').onclick=next})},350)}
 function wifiSalvar(){const n=$('#ssid').value.trim(),w=$('#wpass').value;const m=$('#wmsg');
   if(n.length<2){m.textContent='Digite um nome para a rede.';m.style.color='var(--bad)';return}
@@ -540,9 +540,9 @@ function setHora(x){const v=keepDesc();S.chora=x;render();$('#cdesc').value=v}
 function enviarContato(){const d=$('#cdesc').value.trim();const m=$('#cmsg');
   if(d.length<10){m.textContent='Conte em poucas palavras o que está acontecendo (mínimo de 10 letras).';m.style.color='var(--bad)';return}
   const id='T'+Math.floor(10000+Math.random()*89999);
-  S.trat.unshift({id,dep:S.cctx.dep,desc:d,canal:S.ccanal,hora:S.chora,tel:$('#ctel').value,status:'Aguardando contato',at:'02/12 · 10:15'});
+  S.trat.unshift({id,dep:S.cctx.dep,desc:d,tel:S.phone,status:'Aguardando contato',at:'02/12 · 10:15'});
   S.stack=[];S.tab='suporte';render();
-  sheet(`<div style="text-align:center"><div style="font-size:44px">✅</div><h3>Pedido enviado</h3><p class="sub">Nº <b>${id}</b>. A equipe de <b>${S.cctx.dep}</b> vai analisar e falar com você por <b>${S.ccanal}</b>, de preferência à <b>${S.chora.toLowerCase()}</b>.</p><p class="sub" style="margin-top:8px">Você recebe uma notificação quando alguém assumir o seu pedido.</p></div><button class="btn" id="ok">Entendi</button>`,(bg,close)=>{bg.querySelector('#ok').onclick=close})}
+  sheet(`<div style="text-align:center"><div style="font-size:44px">✅</div><h3>Mensagem enviada</h3><p class="sub">Nº <b>${id}</b>. Nossa equipe vai analisar e entrar em contato com você.</p><p class="sub" style="margin-top:8px">Você recebe uma notificação quando alguém assumir.</p></div><button class="btn" id="ok">Entendi</button>`,(bg,close)=>{bg.querySelector('#ok').onclick=close})}
 function pedirPlano(plan,price){S.change={from:{plan:S.plan,price:S.price},to:{plan,price},origem:'app'};S.pending=true;S.ctab=0;S.readFull=false;S.stack=[];render()}
 function aceitar(){
   const id='2026113'+Math.floor(100000+Math.random()*899999);
@@ -590,11 +590,11 @@ function painel(){const el=document.createElement('div');el.className='pnl';el.i
    <textarea rows="3">Sua fatura de dezembro já está disponível. Pague com PIX pelo app.</textarea>
    <button class="btn" onclick="toast('Notificação agendada')">Enviar</button></div>
   <div class="pcard"><h3>📄 Aceites de contrato</h3><table class="ptable"><tr><th>Cliente</th><th>Versão</th><th>Status</th></tr><tr><td>Wendell · 28954</td><td>3.0</td><td>${S.pending?'Pendente':'Aceito 30/11 14:05'}</td></tr><tr><td>Maria S. · 30112</td><td>3.1</td><td>Aceito 29/11 09:12</td></tr><tr><td>João P. · 27740</td><td>3.1</td><td>Pendente (plano alterado)</td></tr></table></div>
-  <div class="pcard" style="grid-column:1/-1"><h3>📝 Pedidos de contato (tratativas)</h3><table class="ptable"><tr><th>Nº</th><th>Cliente</th><th>Setor</th><th>O que o cliente escreveu</th><th>Retorno</th><th>Status</th></tr>
-   ${S.trat.map(t=>`<tr><td>${t.id}</td><td>Wendell · 28954</td><td>${t.dep}</td><td>${t.desc}</td><td>${t.canal} · ${t.hora}</td><td><b>Novo</b></td></tr>`).join('')}
-   <tr><td>T48213</td><td>Maria S. · 30112</td><td>Financeiro</td><td>Paguei ontem e a fatura ainda aparece em aberto</td><td>WhatsApp · Manhã</td><td>Em contato · Ana</td></tr>
-   <tr><td>T48190</td><td>João P. · 27740</td><td>Suporte técnico</td><td>Internet cai toda noite por volta das 20h</td><td>Ligação · Noite</td><td>Resolvido</td></tr></table>
-   <p class="sub" style="margin-top:8px">A equipe assume o pedido, fala com o cliente e decide se abre um chamado no MK.</p></div>
+  <div class="pcard" style="grid-column:1/-1"><h3>📝 Pedidos de contato (tratativas)</h3><table class="ptable"><tr><th>Nº</th><th>Cliente</th><th>Telefone</th><th>Mensagem do cliente</th><th>Status</th></tr>
+   ${S.trat.map(t=>`<tr><td>${t.id}</td><td>Wendell · 28954</td><td>${t.tel}</td><td>${t.desc}</td><td><b>Novo</b></td></tr>`).join('')}
+   <tr><td>T48213</td><td>Maria S. · 30112</td><td>(11) 9 •••• -1180</td><td>Paguei ontem e a fatura ainda aparece em aberto</td><td>Em contato · Ana</td></tr>
+   <tr><td>T48190</td><td>João P. · 27740</td><td>(11) 9 •••• -5521</td><td>Internet cai toda noite por volta das 20h</td><td>Resolvido</td></tr></table>
+   <p class="sub" style="margin-top:8px">A equipe lê a mensagem, direciona ao setor certo, fala com o cliente e decide se abre um chamado no MK.</p></div>
   <div class="pcard"><h3>📊 O que os clientes mais fazem no app</h3><table class="ptable"><tr><td>Pagar com PIX</td><td>41%</td></tr><tr><td>Ver status / falha no bairro</td><td>17%</td></tr><tr><td>Trocar senha do Wi-Fi</td><td>12%</td></tr><tr><td>Ver chamados e visitas</td><td>9%</td></tr><tr><td>Desbloqueio</td><td>8%</td></tr></table></div>
  </div></div>`;document.body.appendChild(el);el.onclick=e=>{if(e.target===el)el.remove()}}
 function pubFalha(){const b=$('#pb').value;$('#pnl').remove();S.scenario='manut';S.logged=true;S.pending=false;S.tab='home';S.stack=[];S.lockView=false;render();setTimeout(()=>banner('falha'),600);toast('Aviso publicado: '+b)}
@@ -657,7 +657,7 @@ home(){
 
   const venc = sc==='vencida';
   const bill = sc==='contrato'
-    ? `<div class="card"><h4>Sua instalação</h4><div style="font-weight:700;font-size:16px">Chamado na agenda do técnico</div><p class="sub">A equipe entra em contato para combinar. Você recebe aviso quando ele estiver a caminho.</p></div>`
+    ? `<div class="card"><h4>Sua instalação</h4><div style="font-weight:700;font-size:16px">Chamado encaminhado ao técnico</div><p class="sub">Aguarde o contato da nossa equipe. Você recebe aviso quando ele estiver a caminho.</p></div>`
     : `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Fatura de ${venc?'novembro':'dezembro'}</h4><span class="pill ${venc?'bad':'warn'}">${venc?'Vencida há 18 dias':'Em aberto'}</span></div>
       <div class="big" style="margin-top:6px">${fmt(amt())}</div><p class="sub">Vencimento ${venc?'12/11':S.vencDay+'/12'} · atualizado há 2 min</p>
       <button class="btn ${venc?'danger':''}" onclick="S.tab='fatura';S.stack=[];render()">Pagar com PIX</button></div>`;
@@ -667,7 +667,7 @@ home(){
     <button class="ctrsel" onclick="trocaCtr()">📍 ${CTRS[S.ctr].nome} · ${CTRS[S.ctr].end.split(',')[0]} ▾</button></div>
   <div class="content">
     <div class="search"><span>🔎</span><input id="q" placeholder="O que você precisa? Ex.: 2ª via, senha do Wi-Fi" oninput="busca(this.value)"></div><div class="sres" id="sres" hidden></div>
-    ${S.install?`<div class="card"><div style="display:flex;justify-content:space-between"><h4>Sua instalação</h4><span class="pill info">Na agenda</span></div><div class="tl" style="margin-top:10px"><div class="e done"><b>Contrato aceito</b><span>30/11 · 14:05</span></div><div class="e now"><b>Chamado na agenda do técnico</b><span>A equipe entra em contato para combinar</span></div><div class="e"><b>Internet ativa</b><span>—</span></div></div><div class="row2"><button class="btn ghost sm" onclick="contato('Suporte técnico','Visita técnica')">Falar sobre a visita</button><button class="btn ghost sm" onclick="S.install=false;render();toast('Instalação concluída ✔ Bem-vindo!')">Simular: instalado</button></div></div>`:''}
+    ${S.install?`<div class="card"><div style="display:flex;justify-content:space-between"><h4>Sua instalação</h4><span class="pill info">Na agenda</span></div><div class="tl" style="margin-top:10px"><div class="e done"><b>Contrato aceito</b><span>30/11 · 14:05</span></div><div class="e now"><b>Chamado encaminhado ao técnico</b><span>Aguarde o contato da nossa equipe</span></div><div class="e"><b>Internet ativa</b><span>—</span></div></div><button class="btn ghost sm" onclick="S.install=false;render();toast('Instalação concluída ✔ Bem-vindo!')">Simular: instalado</button></div>`:''}
     ${(sc==='offline'||sc==='manut')?`<p class="thin">📶 Sem internet em casa? O app funciona pelo 4G e gasta poucos dados.</p>`:''}
     ${alert}${bill}
     <div class="grid">
@@ -746,25 +746,19 @@ wifi(){
   </div>`},
 suporte(){return `${topbar('Suporte')}<div class="pad">
   ${S.scenario==='manut'?`<div class="alert info"><span class="ic">🛠️</span><div><b>Falha conhecida no seu bairro</b>Previsão 16:30. Não é preciso abrir chamado.</div></div>`:''}
-  ${S.trat.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h4>Pedido de contato · ${t.dep}</h4><span class="pill warn">${t.status}</span></div><p class="sub">Nº <b>${t.id}</b> · ${t.at}</p><p style="font-size:14px;margin-top:6px;color:#33435a">"${t.desc}"</p><p class="sub" style="margin-top:6px">Retorno por ${t.canal} · ${t.hora.toLowerCase()}</p></div>`).join('')}
+  ${S.trat.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h4>Mensagem enviada</h4><span class="pill warn">${t.status}</span></div><p class="sub">Nº <b>${t.id}</b> · ${t.at}</p><p style="font-size:14px;margin-top:6px;color:#33435a">"${t.desc}"</p><p class="sub" style="margin-top:6px">Aguarde o contato da nossa equipe.</p></div>`).join('')}
   <h4 style="font-size:13px;color:var(--muted);margin:2px 4px -4px">Meus atendimentos</h4>
   ${S.tickets.map((t,i)=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h4>${t.cat}</h4><span class="pill ${t.open?'info':'ok'}">${t.open?'Em andamento':'Resolvido'}</span></div>
    <p class="sub">Protocolo <b>${t.id}</b> <button class="pill info" onclick="toast('Protocolo copiado')">copiar</button></p>
    ${t.open?`<div class="list" style="margin-top:6px">
-    <div class="it"><span>Status</span><b>Chamado na agenda do técnico</b></div>
-    <div class="it"><span>Aberto em</span><span>30/11 · 09:12</span></div></div>
-   <p class="sub" style="margin-top:6px">🔒 Nossos técnicos usam uniforme e crachá da Megalink. Na dúvida, confirme no WhatsApp ${MEGA.wpp} antes de abrir a porta.</p>
-   <div class="row2"><button class="btn ghost sm" onclick="contato('Suporte técnico','Visita técnica')">Falar sobre a visita</button><button class="btn ghost sm" onclick="contato('Suporte técnico','O técnico não veio')">O técnico não veio</button></div>`
+    <div class="it"><span>Status</span><b>Chamado encaminhado ao técnico</b></div>
+    <div class="it"><span>Próximo passo</span><b>Aguarde o contato</b></div>
+    <div class="it"><span>Aberto em</span><span>30/11 · 09:12</span></div></div>`
    : (t.asked?`<div class="alert info" style="margin-top:10px"><div><b>Seu problema foi resolvido?</b><div class="row2" style="margin-top:8px"><button class="btn okb sm" onclick="S.tickets[${i}].asked=false;render();avaliar()">Sim</button><button class="btn ghost sm" onclick="contato('Suporte técnico','')">Não, preciso de contato</button></div></div></div>`:'<p class="sub">Encerrado em 08/11.</p>')}
    </div>`).join('')}
   <button class="btn" onclick="contato('Suporte técnico','')">📝 Preciso de contato</button>
-  <button class="btn ghost" onclick="go('novo')">💬 Prefiro chamar no WhatsApp</button>
   <div class="card"><h4>Dúvidas frequentes</h4>${FAQ.map(f=>`<details class="det"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
-  <div class="card"><h4>Falar no WhatsApp ${MEGA.wpp}</h4>
-   <div class="list">
-    ${Object.entries(DEPS).map(([d,v])=>`<div class="it" style="cursor:pointer" onclick="whats('${d}','')"><span>${v[0]} ${d}<small class="sub" style="display:block">${v[1]}</small></span>${I.chev}</div>`).join('')}
-    <div class="it"><span>🗂️ Histórico de atendimentos</span>${I.chev}</div>
-   </div></div>
+
   <div class="card"><h4>Não resolvemos?</h4><p class="sub" style="line-height:1.5">Fale com a ouvidoria pelo WhatsApp ${MEGA.wpp} informando seu protocolo. Se ainda assim não resolver, a Anatel atende no <b>1331</b> ou em consumidor.anatel.gov.br.</p></div>
   <div class="card"><h4>Megalink nas redes</h4><div class="list">
     <div class="it"><span>📷 Instagram ${MEGA.insta}</span>${I.chev}</div>
@@ -773,20 +767,15 @@ suporte(){return `${topbar('Suporte')}<div class="pad">
   </div></div></div>`},
 
 contato(){const c=S.cctx;
-  const sub={'Suporte técnico':['Internet lenta ou caindo','Sem internet','Wi-Fi','Visita técnica','O técnico não veio'],'Financeiro':['Dúvida na fatura','Enviar comprovante','Desbloqueio','Mudar vencimento'],'Atendimento':['Mudar de plano','Mudança de endereço','Trocar o titular','Outro assunto']};
-  const opt=(arr,cur,fn)=>`<div class="seg">${arr.map(x=>`<button class="${x===cur?'on':''}" onclick="${fn}('${x}')">${x}</button>`).join('')}</div>`;
   return `${topbar('Preciso de contato')}<div class="pad">
-  <div class="card"><p style="font-size:14px;line-height:1.5;color:#33435a">Conte o que está acontecendo. <b>Nossa equipe analisa e entra em contato com você.</b></p></div>
-  <div class="card"><h4>Sobre o quê?</h4>${opt(Object.keys(DEPS),c.dep,'setDep')}
-   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${sub[c.dep].map(a=>`<button class="pill ${a===c.assunto?'ok':'info'}" style="padding:7px 11px;font-size:12px" onclick="setAss('${a}')">${a}</button>`).join('')}</div>
-   <div class="field"><label>Explique o problema</label><textarea id="cdesc" rows="4" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;resize:vertical" placeholder="Ex.: a internet cai toda noite por volta das 20h">${c.assunto?c.assunto+'. ':''}</textarea></div>
+  <div class="card"><p style="font-size:14px;line-height:1.5;color:#33435a">Deixe sua mensagem contando o que está acontecendo. <b>Nossa equipe analisa e entra em contato com você.</b></p></div>
+  <div class="card">
+   <div class="field" style="margin-top:0"><label>Sua mensagem</label><textarea id="cdesc" rows="6" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;resize:vertical" placeholder="Ex.: a internet cai toda noite por volta das 20h">${c.assunto?c.assunto+'. ':''}</textarea></div>
    <button class="btn ghost sm" onclick="toast('Foto anexada')">📷 Anexar foto (opcional)</button>
-   <p class="sub" id="cmsg" style="margin-top:6px"></p></div>
-  <div class="card"><h4>Como prefere que a gente fale com você?</h4>${opt(['WhatsApp','Ligação'],S.ccanal,'setCanal')}
-   <div class="field"><label>Telefone</label><input id="ctel" value="${S.phone}"></div>
-   <h4 style="margin-top:12px">Melhor horário</h4>${opt(['Manhã','Tarde','Noite'],S.chora,'setHora')}</div>
-  <button class="btn" onclick="enviarContato()">Enviar pedido de contato</button>
-  <p class="thin" style="margin-top:6px">Urgente e sem internet? Use o "Testar conexão" antes: muitas vezes resolve na hora.</p>
+   <p class="sub" id="cmsg" style="margin-top:6px"></p>
+   <p class="sub" style="margin-top:8px">📞 Vamos falar com você pelo telefone do seu cadastro: <b>${S.phone}</b></p></div>
+  <button class="btn" onclick="enviarContato()">Enviar mensagem</button>
+  <p class="thin" style="margin-top:6px">Sem internet? Use o "Testar conexão" antes: muitas vezes resolve na hora.</p>
  </div>`},
 
 novo(){
@@ -870,7 +859,7 @@ contratar(){
   <button class="btn" style="background:var(--gold);color:var(--navy-deep)" onclick="toast('Abrindo WhatsApp ${MEGA.wpp}')">Assine agora · WhatsApp ${MEGA.wpp}</button>
  </div>`},
 
-dados(){const n=[['venc','Fatura chegando','3 dias antes do vencimento'],['falha','Falha ou manutenção no meu bairro','Com previsão de volta'],['voltou','A internet voltou','Assim que a falha terminar'],['tec','Visita técnica','Quando o chamado entrar na agenda do técnico'],['oferta','Ofertas e novidades','No máximo 1 por mês']];
+dados(){const n=[['venc','Fatura chegando','3 dias antes do vencimento'],['falha','Falha ou manutenção no meu bairro','Com previsão de volta'],['voltou','A internet voltou','Assim que a falha terminar'],['tec','Visita técnica','Quando o chamado for encaminhado ao técnico'],['oferta','Ofertas e novidades','No máximo 1 por mês']];
   return `${topbar('Contato e avisos')}<div class="pad">
   <div class="card"><h4>Onde avisamos você</h4>
    <div class="field"><label>Celular (WhatsApp)</label><input id="tel" value="${S.phone}"></div>
