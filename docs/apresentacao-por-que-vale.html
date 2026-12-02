@@ -1,0 +1,287 @@
+<title>Novo App Megalink</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Nunito:ital,wght@1,900&family=Pacifico&display=swap">
+<style>
+/* Layout: relatório em coluna única de leitura, tabelas comparativas, blocos "por quê" por recurso */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --fg:#14213a; --muted:#56657d; --line:#dfe5ee;
+  --accent:#1B3A6B; --accent-soft:#e8eef8; --sky:#0E8FC6;
+  --ok:#14854a; --ok-soft:#e4f4ea; --warn:#a85f00; --warn-soft:#fdf1dd; --bad:#b4261b; --bad-soft:#fbe7e5;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1522; --surface:#172033; --fg:#e6ecf5; --muted:#9aa8bf; --line:#2a3650;
+  --accent:#8fb4f0; --accent-soft:#1e2c47; --sky:#5cc6f0;
+  --ok:#5fd394; --ok-soft:#163525; --warn:#f2b45a; --warn-soft:#3a2a10; --bad:#ff8a80; --bad-soft:#3d1a17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1522; --surface:#172033; --fg:#e6ecf5; --muted:#9aa8bf; --line:#2a3650;
+  --accent:#8fb4f0; --accent-soft:#1e2c47; --sky:#5cc6f0;
+  --ok:#5fd394; --ok-soft:#163525; --warn:#f2b45a; --warn-soft:#3a2a10; --bad:#ff8a80; --bad-soft:#3d1a17; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,42px);color:var(--accent)}
+h2{font-size:26px;color:var(--accent);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.lead{font-size:18px;color:var(--muted);margin-top:12px}
+.meta{font-size:14px;color:var(--muted);margin-top:14px}
+section{display:flex;flex-direction:column;gap:12px}
+.summary{background:var(--accent);color:#fff;border-radius:18px;padding:24px 26px}
+:root[data-theme="dark"] .summary{color:#0f1522}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .summary{color:#0f1522}}
+.summary h2{color:inherit;font-size:20px}
+.summary ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--accent-soft)}
+tr:last-child td{border-bottom:0}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.feat .why{font-size:15px}
+.feat .why b{color:var(--accent)}
+.feat .how{font-size:13px;color:var(--muted)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;margin-right:6px;vertical-align:middle}
+.p-new{background:var(--ok-soft);color:var(--ok)}
+.p-fix{background:var(--bad-soft);color:var(--bad)}
+.p-keep{background:var(--accent-soft);color:var(--accent)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.phases{display:flex;flex-direction:column;gap:10px}
+.phase{display:grid;grid-template-columns:120px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.phase b{font-family:var(--display);color:var(--accent)}
+@media (max-width:560px){.phase{grid-template-columns:1fr;gap:4px}}
+.note{background:var(--warn-soft);color:var(--fg);border-radius:12px;padding:14px 16px;font-size:14px}
+.note b{color:var(--warn)}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.v{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;margin-right:6px}
+.v-g{background:var(--ok-soft);color:var(--ok)}
+.v-b{background:var(--accent-soft);color:var(--accent)}
+.v-y{background:var(--warn-soft);color:var(--warn)}
+.v-r{background:var(--bad-soft);color:var(--bad)}
+ol.src{padding-left:22px;font-size:14px;display:flex;flex-direction:column;gap:8px;margin:0}
+ol.src a{color:var(--sky);word-break:break-word}
+ol.src span{color:var(--muted)}
+ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.mlogo{font-family:Nunito,Inter,sans-serif;font-weight:900;font-style:italic;font-size:40px;letter-spacing:-.035em;line-height:1;color:var(--fg);margin-bottom:18px}
+.mlogo .l{font-family:Pacifico,cursive;font-style:normal;font-weight:400;font-size:1.12em;margin:0 .01em 0 .03em}
+</style>
+<style>
+main{gap:40px}
+.cover{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
+.cover img{height:46px;width:auto;align-self:flex-start}
+.cover h1{margin-top:6px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted)}
+.meta-row b{color:var(--fg)}
+.ph{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:0 6px;font-weight:600}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.big3 div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big3 b{display:block;font-family:var(--display);font-size:18px;color:var(--accent);margin-bottom:4px}
+.big3 p{font-size:14px;margin:0}
+.jor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.jor div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.jor h3{font-size:17px;color:var(--accent);margin:0}
+.jor p{font-size:14px;margin:0}
+.jor .kill{font-size:13px;color:var(--ok);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.cols div{border-radius:14px;padding:16px}
+.cols h3{font-size:16px;margin-bottom:8px}
+.cols ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.c-g{background:var(--ok-soft)}.c-g h3{color:var(--ok)}
+.c-b{background:var(--accent-soft)}.c-b h3{color:var(--accent)}
+.c-y{background:var(--warn-soft)}.c-y h3{color:var(--warn)}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}.part{color:var(--warn);font-weight:700}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.pk > div{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pk > div.rec{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pk .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--accent);color:var(--bg);padding:3px 9px;border-radius:99px}
+.pk h3{font-size:18px;color:var(--accent);margin:0}
+.pk .price{font-family:var(--display);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.pk .price small{font-size:13px;font-weight:500;color:var(--muted);font-family:var(--body)}
+.pk ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.pk .time{font-size:13px;color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:10px}
+.steps div{display:grid;grid-template-columns:130px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.steps b{font-family:var(--display);color:var(--accent)}
+@media (max-width:520px){.steps div{grid-template-columns:1fr;gap:2px}}
+.formula{background:var(--surface);border:1px dashed var(--accent);border-radius:14px;padding:16px;font-size:15px}
+details.src{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+details.src summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details.src ol{margin-top:12px}
+.ev sup,td sup,p sup,li sup{font-size:11px;color:var(--sky);font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cover img{filter:brightness(0) invert(1)}}
+:root[data-theme="dark"] .cover img{filter:brightness(0) invert(1)}
+</style>
+<style>
+.why3{font-size:13px;color:var(--fg)}
+.tl3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.tl3>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tl3 .when{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+.tl3 h3{font-size:18px;color:var(--accent);margin:0}
+.tl3 ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:5px}
+.quote{font-family:var(--display);font-size:22px;line-height:1.35;color:var(--accent);border-left:4px solid var(--sky);padding:4px 0 4px 16px;margin:0}
+</style>
+<main>
+
+<div class="cover">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAABQCAYAAAAnSfh8AAArMElEQVR4nO2debRtV1Xmf/uc27z30tClIwli+pf2vTSDEBCUEoilkKKTQgrBFAKlyLDQClJilaCWlJQIKmJpUYFQRaSkK0LroAexQAIkL/0L6UhCgCSQl+Y1995zTv0x95f1rXn2ufdKGoey5xh3nHP2Xns1c81+zrVvw3HPoYceHmBogMkqv/06dm8IjB7Aef2Th7l/7An08M8emvS9AcbrfKZn3jVg8I89gR7+2cOEolEn1Mw7oNDgILV3xu9hBvQM3MODAQ01rUkTO0Nnph3TM/Ga0DNwDw8WuOZ1Zm3s+zj97vKTezDoGbiHBxpmBazGFHN5Qm1CO3P3sAr0DNzDAw1dzCvftwHm22tjaiae9WwPBn0UuocHA1wL7wscDRxC0N/NwGXAXda+Z9x1Qs/APdwfIAadJ1I/Y7s+BywDzwb+DfAUQtOOgYW2/Q7gXcDvAHcS+V9p5D6VtAo0fSFHD/cDeNBpQDDtEsGIhwHvBI5v78237VfaNosUjXsNweDfpTB5r41Xgd4H7uH+ADHuoP2+3H7/l8CXgJMJxp0DdrX3IZh3hZJOOgo4v227VrFHD/QM3MP9A6quco35TOB9BJOOgJ1tuw2UANaYYOoRoa1XgMcCZ9EXc6wLegbu4b6C/N8JwYQLwBMITSozekAEr3YSzCqN2xDaWGb1rrb9iwnG7ulzDegR1MN9BTHufPv94cB5hDYdt59Q/N1h+1s+rgJVA2Cftt2Pt/2pbQ8zoGfgHu4rNAQDLhNa8y+BA9vf0r7S0DcCZwO/2D4j5l4gGFfCYEL4zfKVe5gBfRqph/sKHoF+FvAvKCkiadcJsBv4SeCW9veTiLSSzOkxwbzyhfd70FbwTxh6DdzDWtBV1ujXFGx6CPBGSgR62H5XhPr3gG/b74vbPsSwc5T0EkSwS2PoMIQ+1b/uDa2vxr4/GPSd56Mx5cM3dm8utbnP8+s1cA9rQddB/Al1ddUE+E/AwwimbexzRFRZvav9rujzXfZ7YG3V5waKVvbo9sT6GBCm9qmE730l8DFgT3tPwuCBBAXjZP6r8ERr8bmucD9H1nsG7mEtEFHmggpn4EcRkeMRsAm4h0Jbi8AfA7czrR2VByb1PyZMbtI9pZzGwEHAuYTJvgTs3T5zDWGq39ox5wcKZEWIeV0La32e15aL0RDC5geG3oTuYS1QhFggc9XLJX+dYMYBQZDyf8X851IYekIQ9UEE47kPrYMNC8B1dl0aWgy5CfgbCvPOERp9BTgYeGua6wMJrul9jT8PXA98k/D7bwKubT9vAV7H/VAm2mvgHtYDbjKL6OR/PgJ4AUHE84QW3Egxof+OIOR8rPBR1rc+9b0hNKm+j9LnK4AjKJHuZUrByAR4cvvsg1FLLRNaWliwhRBSsiRWCDN/pZ3XddwP1Wa9Bu5hLeg6zysTeAw8j9CIc+3veUogax74K6aDNg2wv/XtPnAD3AB8v20rP1hCpAF+hlpzy7T2fhZ4cMsxxbyaw1biYIb892H6fjH3g4XQM3AP/1AQg4wIBn1Ze90DVHPt327gg9QH98V4J1IHgPzzEzaW+vac8oEU4nchQHv9SsK0fjAY2IWLhNoQOJbAjx/gGBOWwpgwp++zddAzcA9rQVfwCoJBH0ucNvII7DzBPCPiIMP3qRl3SGhfPQf1q3Qa4PPUh/sH1KbqJe0Y83Z9haL5/4jCWA80SEh4sO+RRERelWjy+2Up3AB87/4YfD0MnPNsObflYXG/D7WP7RJTn/nPc315Dv7ZNfZq85cE7Hqmax5dOc8B9Ty7nvf1urk4a14K9OS+8v2c5+zat1l7OWt9Pmd/Q0aeQxdexBzPbn9nTSdC/ViaBwQhb6GYvq6dIYJgn6SYmw21mTwB/oRyztj3Zx74r8D7qU1an8N8up5prwsH+hwyvT/6Lm06bNe3px1roZ3LBkpl2TZqiyTj28fJ88fvrzeIJbNAZpKuecfuxMvUWbHvetalcVc+0T+1aT6O+lrvS78lnX08R0TuI0ttRUeFfH+mSb99jW4e5vk40/ozPr+ufKv8PK8jlmmWgymzcJxBezROz/hnQ72eCUGYZ1obmYdL7e9FgoG7xv9J6ii21rIT+BThO3qNtPpXX58n/OBfJvLAO4CLgL8ALrR+/VP7tNLO3cs0swmcI9/af9Gdv0nTP2mfO5qyxx6A0+9rqQ+AZFoZW1/exvEFMLceBtYDIyK6uItaw0oqimgyo+djYc7EPjEokt0JVjDfjqH+tenr8XOcEL3edpTuq00GZ4j8dkXP/XUJA2dWEYcEStbu/ry0E+m6xvENF9P6PszZ91lmsL47sef9cgb08TYTkWDtxYRSeTUk6p6vTuMoyHVmmo8YZG/gHdQm9ay1f5Zg5Hwg4l7ipuRm1Y/obTm1dYGo5xxnjlNn/AHTtOUWhtaRBe7XmS1YfQ9cIKud+poHVtZrQovRd6dJ68SJb7oYWn+KTrpPI+L0qJw2Ib+tUJMW4mZZAavNX0ykeXrtbZaeTqyZeN1kyi5B9uOw6xKA2QLQ817YL/Bjd+6W5GinrmXTWszke+NCNa/JBY1bQD5Ph58hzMSsvTSvz1Hvu9a9BTjS1uDrvZFgTN/7OeoX37kA9got12RudYm2RLdutfj1BWqr0eecLUz9dtpxXJ5IN4iXttlv1/gOUo7aR1d4mstgPRrYJYl+C5yZJRUkCcVoWrQkIHbPNwK7n1+lkjUO1n4tM9qJyPv3uXUJBAVIRpSKoVxNQ5qTV964NZEZZ9aY3p+ed7NO63VtP0tbZi2Mtdef+s3lgLJ0JDR1X1bQGHgadc2zr38CfNH6dOL8Bep9lwBbBP6UcvBfuMq+rGsgqC0g4cBdHsfTLJfENaubqI7/LlppUpumXccRFOEwol7nTiKIpf6hZky1zTzhfCIYr4eB/f1GXSaHCEQMcQDxNobTgR+hSNBtwNeA/0VIbjePFikJ71OIRPzJRLqgIcz2q4G/BT5ASWOsVwM7UibAXsBjgDOA44iTL/u0975DvCXxM0QRwqSd7waKpsybnAnSGfXRwEnteEcThQ+q891NVBDdQmifa4gI6zeoTcJsurkV4uDaZR8iSnw6UTRxaHttANzdjnkzgddLgEvb+XQRr48Lkfc9ztpBLRDnKL6o2oyJ6POzmPYl54n3YJ1Hrc1h2mVaadejPpYI7blAMMcA+Jbh7BCbw7Bd+07KPq7YvdMJwXQqsVe6/20ib/t/CJqQCZ6FMQTNbyBoJgcoIfzfPfbbhVsW9p47dmEhfhus56V2DXHs6y2U5PiECBq8gEDWMkGorwX+NYHcDQRBCMkqtbsdOIcobtdbCUfATwOvAU6jloa+uHngNuClwEco50hXA2mFAUF0Lyeip3vTbaIrh7mLKIP7VeAL1BFPj4BmKQzx9ol/1Y61mZIPHFFvwpREbfu+kzBBPwx8iAjSZEHk+NEa54GfAl5CHIrPhKQ1LrSfIuJ5QpB8nRCQnwWuYDrSSzv/J7dzUymktL2Ezp0EPUgoCzevAn6XUv7opv8fEOWFjlPHlYTHw4l9ER50wmd3u47bCQ0o7f1ZgjGHbZtNRJT72e3vEcG0ryGKL5aYZirhcYEQ7GcTAgeKYBGTPZc4E62gnqwZ2rHeTeyP04sz7QJwAfFyv3uo6Qvg/xHvGlsBmvX4wBCEv0gxe0eEhnx1+/15BEP/LOVg9t0Uv2KxRcDdxAa8DXhhO4nF9vf7CU11D7U2U8h8RDDVPm3bZ7K+0yZjQsO+tV38C4lNdLcgB6J2E5t2GCEofo2iZZUW8Oio+hgA/47QZn9BMK/euiitqTG8cihrm72BpwN/Tlgt7rPlAIciqk8iiOs9wOMoBOv+4zz1q18lrJTmeAxxJPBC4DlM41f4Oo0Sy6DtcxfFdL2SwrwiwI2EQNtFHaBriIMHb+zAB4Y7td1MEfxNO57WMiboUFp1jmDKSTsu7byeRPjwexF12v+7XbteSgDlLSMqD4Wg4ScQeM6VXhI4x1HHjdxNmRDWnf/OpvEbgZ8A7qCY1errJkJA3GsBrIeBB0RViQeshOgTgFcSZrEkoYhqE7WpN9dek/nwekJKf4DQ5F5+Jw0hQlNpnDZlRCTrHdk+X81jSBDbF9sxdN21p5txnsfW2CvAbxGF8/6s+7cNUUT/sXZdD6Eg34MQHkgZUAoePCrukf0xQWR5PDfRBy0uPkAIwAHlpIvG15o097GN1xWYGRGmp5t0UITeY6yPhmJhSdsrSOOBvlcQ7pVw6oGi1xMM5lpX9IT9nhA0p3GcUeRHX2K4O5wisPQ6H7lEpxPC+fkUwSmacSGLjSPcP5o4wKHfns04jjouNGd9DAj3SG3Vp/p5Wfu3u52v+/n3EFbDHZg1tl4NfDwhoX3CDcEcv0+RUNrQXRRG9SCS/JU9BMFfBjyROqw/oJjeCpKobzc7DiDeXuim5Zx9nxBm+ScIv0QnZDQHqP1ZrUljN/Y3B/xm6tuJ6whCKv8YRQiRnp+kdTpRueQfUd4vNUdJOeg5Z4qNhLn1MlvTbmoNp7HGlD10QYV99+DYFXTDgKCHHGwbU7TSxRT/TYL7N9rfGyn7oHHOY1qbee7ehdcx1Cau9k9MuN2e22xzXLZ288CvEPQrE/ceStR3TKFFN3PFcGPC6hTOBUNCwAztWeWPNf8vU1uyEuo/TmjfnZQYiXhtSFh2l9kaJsB4PQz8CEIauz8jaSt/TYwmQthECQA07aRkjqiPHUwXoSvyq+og+WBavK6r3zOofQSXmGcS/oYQqUPe0lD++3rKJitY5X77CqF19rexBAcSR9t+lBLsEnFKEIgoskCTT6oxoN64CaFRvC+tcSPhSvwYtTaGutBF175LxCuEuyXq43we7R1Q3pgBBccQ9PDodE2ErXXfZGOvENVRXgwBBbfnUIQm1mf+LkbaatddeGveF9maTqAwo8aUJekWlmhtaJ9Duy/BpGDuiBAk+6e5PowSYBNssL5uJ2I42kfR82FETCi7SQpk/Q6x13JjNefBehhYEk+cr02S77UvRbOcS1THvJBIyIsxPb0gbaMAlIjtNuBNhDb5ZSJJ769nyWbjiIisyrcTwS8SptNf2hqE0OX2b4mIvj6HMHdPITT6+ZTNnKMctpYg+REKc0mQvY9g4ntsTTlCvUBE0F9MmLkHEUzwZCKlIGLWhnoEcju1v0673rcSZqCEgPu7w3bunyKCafsSVsLhhOVzTttmo80TG+MOIhrfBccynV7xKrU5ipk4IiK6/9bwJUG/RAjYT1ObmVqf/xYxzxE5ZI8Au2BcsrEbyoECMYS/wlYm8gIRkf9vhEX3FCLmcVfbj6cGJYR07aA0T2l8bEzRw4Di/2ruij28l4h7uEsg3vlrirsoerzXjVpPGul4SrBJA2sDZepsJ6LP19u99xKF7P+eYtLJdJBUlOT+COGjKsAxaif+aYrE7WJgEaD7cUtEUOIRlPOiktDawPMIE2pCYf57CL/m+ZQIos9T5p9Lx1e0+KG9J+mo87AQxPESSoG+WwlfAS4nit9lfbiPDMWfdOl/VovvsT2zibB0hL9fJWITLukhLKYLKO+vciEjU3ib4RpbM4RAlxuS0yRi6hsomuy/Wx9axxyhjV5NbX10WVJuPh9MCFq3RDTmhIhO77S+tjJdQ6AMA+383gf8EuUtIitEsPM24l/CCCdSJOpP1pbDiRQay/SqAJbmIOX0DoKG3FrSmeoL27kpAu6afQIM16OBj6NoFG2cGGVERBCfTjm0rY0eEyH8XIml79qoLxFpqmVrqwjqJ+muYNJ87qaWzrQLPtGujezZBcIUebn1KfN2Qmz+bdRpJbXZi1orHUqkHjTGEmbaUAj5KZSqJC+J07qOpqSZ3M9SW/dFB4Sk/mNr49FO+WSvIITUKPUlYXQUdRAJaoL7Gt2VWVq3E6AL12VCewunv0mYsRKUOngPEfy8laJB3R9331DjNy2usGf8vuIF6mcj4dbkIJKqCeeJFN3ZlMyH/OExpRDFBbi7BYuEW+KW0VEUhSFQ+zEhrKFYna+j1JOLZjTedwil5m6Z79UA1heFPskWIiIQEy4AryWI3hPzQu5uCvFok4bU+cdXt+18DP3tSMjQ+OrnlnRvI/AfqRP/0v67Can/cgrxZgl5FOHXOHFr4/cQb1EQYb+A4utrPvrc0X7+LKEVpOW0LuFpL0pZ4ZLd15g3U2IFIuxfI6wL9Sm/Xeu5gOK+5P2V5jqJWkB5vGJAaODsk2peh6TrbrbPEX42hG/+H1q8ifhl7ZxPRM3d19S+5liAE+0plECTCw/N9avWVgcK3KpxAXknYR2OUh9ioHva39LKmqu3v4kaTqTGpfqT8ri0vdYAzyDy4lALWNHG8ylv7ZDQ0druxcl6GPh4CnMpOiZCvYswlbOPps3ywIA20ZH1ZcJMEHG6pm4o5pL+3LwcUV67IsJ4KeGPDqy9GHiBeLXpXZRN1Tjq4y3UZqlrt0/ZvSHhz6oWWPORZtpAmKhXWl8yf7T2AWGOSqprziMb42KKBTAhGP4XKfuheesfho0Jq0D9u6DVWicEA0uQav66PyL8SA+w6VNmrEfKVUCiZ3cQe/B2CjNoD5YIS+1VNhc3CyVAoHZVBIrHuED02My19twWSsxD8RrhbIV40YBbVDkKfiB1vlz7IJq+jqK5hR8xsDPZwJ69vP2+lRCyCqS6pTgk3J+/ZRq0bu3tvciS9vDgwZCIqCkP6dEvLfZCavMDe36ZYvKIcd1UGBEVTq5xF6wtRHQuSzI3Ha+2ewAvopiqkpZKq+wkIn1Zu44JxH+cKIAQHjSO1vwue+40YoOFL61ryZ57c7rnoE0+1tqLsV3YyeQS0T6V0L5QayH5rx+n1NmKIDzXKxyeQImuCr9ORNupGUh4GhFBP81xYp/y/QZEgO0gamaUkHoR4fpoz71+QHMUjkT8muNWuyeBObTvl9qcj6bOWvj3AeG6NdafcCkhfajN0QW38O7m+oQIECri7HQuWr6xXfdBRHxHc/Ix5oiYwbmpb6gVwb15Z89rYTe0mBMMIdpIFbQvERrCpQ32/IgSlctmsOAKGwvqVMaIkgbQc9K0WtDldu8xlLc8KOCgYNTdRKpHBQAq/Xw8YaqcSWFWEYc2dUD48u+lbM4TbI66BoWwP0oE8LKprnkLjrX1ju2+2l9B7X4808aVsJPgWCC0nu8VTGuxDe3aJc3H1MGsKykRWAfN0VOBbi1ICz6BOlo6smdfSZi5YlwJF50j7hIa+r4Xsb/aUzGAhNISwSRqL8vRwecq2hVknB1Gvbd6Xvi+NuFFsQwJRtGSBMy29vr5hBWjGJL6GxBa91XWp56dCTIRsxkliXCitVVnbl5uYxqcgE5O91zjjwkpls1vbfrDCAtAc3NJNSBeSfItG+uJlMixfFYhZ5EIxv0ZYYYdTgSDNhIaWvlJ+SqSsrRjnJ3Wdhq1hstWwgeZJh6tzdezNV13bdhQcsC083oqtVkn4pJQ+iTFNHbwvg8htLgqn9SX1nGFzUf77NbP/vac3xfe76GY146zvwb+Z3stM+xyai/m9RTOEZTqPhfq0tJXUleanUJNi477JYrw97VKKE0oZ3odXFNflO6f0H76vAeU8t/vEKnNx1EUiQTExva5Dxguu+hnCjy942pfcCzTfqkT+pUz+tXGHj3jftMu7Fq75kQmEygj3hemkLzuPz7NXf2JuI9p16M0hoIh8wRCxfxi3hXCRH8GpXBd8/hRiu8HdWAOar8+r9vX2XWipws/wsdDKAE/+XaS3l+x795n1ixKdQypGUgm7FfSejJO3UKQ6S48imhl0soy+AIl8g/Tr8Jxf17jyrXQvI+n7I1HqdXnVyhWxEMJQeOpGVkPy4Qf3vVCdRcMW5mmSQmLeWpzHYKBhQcXeCofPps6YJeDd2OizvnPKXTruO8ETcg304nslLQ43Zek3W73MxE+kpD0jmgJgBERnfXoGtQbIonmOUHNeUxIQIdTrC83MbVR2lwxnRC9RPmn01rnmNDWj2vnmX3YA6n/d4+ek4n/LWvrBOAE8ghKIYCuae4jIkiyy+5voTBIPpAwIdIewnXGuc//eOvH8ULb1zXUrpTPDeoTMmJeL9EUMcqv/ybwc9TVVm4eu8/bVaOue5vtutcvqB/FQ1Yorl8OZgpnl9j8s6XQtG2PseddG46JfbmOmua3pLmLThUM3EBx0zywp7EbwrKTe+OKcyY4wfunNOwR9jt/3kDtKzmhTij+XZ6k2l1i1zQX/300NYJyaF6BlglRabSftfHNUBRcCFMwRhHFjRRfbBcRRDiGSEfJDBcBSCo+lCLdhTOZTXdQS/cu7TqmWDd+DwoTXErNOIcl/OS03Y02XpbcvjeqTnLtpr52AVdR+8dOI0PCGpmzPmTB+GEUxSDuII6+3UHBVWP9e/zDlcfY+tDYW22urumFL8+XH0MtLN2fHFLSObNwdDBh7WTaFVNeT33aStV/bjrrOQmbXdRKQlaP5qUo+XMMF6v6v1AXZ2cCO4baB3GHfkIwoOc2M2yhRrD7axOiWCCbQQ4nUbSJPzchiOQy6/fg9lOa14lAElq1226+LBMVUhe2n5+jRJLdtVB/Mok89eOCaZlSCSRcZtBaT6FU2LjU1ty+Zt+1Rtdc6ltms4oKfO4+f13zwKDmKNPv+9RRbGfiw4izxjpts2z3PcIrDbOLqBa7Lq3P1+D77nu9iRKp1jo9ct6luS+m7Ieq47xfN6cvtutO0wLRXnY/hM+vUpv+x1AHWP1Z4UPfF+y+FympzVnAHxqOVgU91AVbmT4lpA6lAX3hTvDzFP83m5DawKvtmezfylcT044oLwgQKEILoUVVV6oAgSP4NqIy6ftEMcd1RBHI9dRa2wWNz9vnuLPt54D23iLF9FskoqVu+nifDicy/YpTCZcJkYv1TTyg/cwldSq0/zbT4/hvWSLHEmbwJpv3RoJhLqUOyr2MeAXOkdQ1AKqokvCQyewE/zzqaiYXRsKLB42kbf+AeGvHUZT9249wW6BUJunM9h7CErzN+t1q3yVgFMzcTVgZME3XmuNmu4f1ofkruKj1Kq5AapctBn+1rONDZ44nhGA/inBluqypCuasQTbJjrIJ+KbS/r6Kaf9UsNIuynNrXtkzTylScMaVVJQJk81TMcPVxKZ5ZYx8WmeeMUHgNxP//tLXIgKSb5SDTu6H6Z7MxhsIHz9HC/cQvu0BRNQxS3mNuZEosVTfSqXIjBJ+9YzWB8VHFhHL18yaQnPzVMQWSk216m13U4JN0iy0Y76U8n4nN6uhmM9eDCJN8koiIt7YPY+hjNNv7cP5RKT9EmoLQME+uXa7U59/b/3IemxS/w0ldXONtfX5aW1yMxTwzPOX+ya8y9X0wJSnyVx7QxGAOw0fSj1BlCb/EesAD3o4M04IKeb5KC8GWGQ6iIRNcCMl6OBMIQb7DiExXWJ7H3o2J/cFV6a+76B+t9HE5nsXIYz8LQ5a18iecybL8xrbp8x/MYKiwVCY8enUBO/9j4lqqkPb3wqs+KarbFP4yAUjLtX1e2/qF9jPWTuZbUdTDqW4UHTBKLzsQ6nt1dz9SKnMZDf7ZS3tb2M44apvx++gxcWXifPbDaVIQus9grJvpDkPKf7vhMgQ7E1J4ei6npH57HPIZvTJ1NrZ1+bjaT2nUvYO6v0R/kQrWn8OSLogfhq14J8JXVEuSRrlgN20FBJ3EVKsSX2I4Y6ivLaG1E7m92r/F9ULSDwSqH62pfbfa8cTgY0pkdENhEDxg+BiZJnaQrIK7aW1/Lida58Pt+N5wELzmydK4falJhwR83OJkk7NVYEMzRsiR+mWwgpRouhE6YX3C8RRRz/KKKIQYc0RgkVpKA8CaR467jYgzGYRr/rUCaQx9YsOfX+XiNNXD6f2v6EIHDHOBuLwyWWEjy0Cv5oS/BkRZqWYKI83odDDhNCeWtsm60NjX8Q0uJDZRAg6Vzya84CgtW/avQnFZ/b2LvQHlL35FeLootbhz0moPpZi+awKzlQeUNqf8Ds8kuenOrbbAnMwAiKIoHPDPgktzCuourSwn0HOfY8pkVL1vZPwZ50Bd1Ekmuqgdc99a2nyCYUotxBWgAsZBcggAl5XUQSAB/qWCS3wGSKIczhBnE8nCjzeRinxdDPdUyzZvZgQVgbUcYsxQXA7iFSNCwI3DRXFPYuiPYV31y7X2Fw2U9Ju0hgTgtk+TAm+qR/5dvME/byN0OLCtwf8NrW4+RLh80pAbiD2cBu1T32yrUs4El0ooClaEu2sME07DcV6w+67hXd4mq8/C4V2ZZkeSPCKC0NZUxI4EqRvJ454fpSiQMbpu8Z8BtN8MQVu4ujhISWqpk0RMYgpL0oI0ALlmx1pz2uh8rMkMbPP7bDFFuaf0jYegaad28eJg+MOYsqG8K3eRJSq6XU/7kMvEkz2EqIccEeLhzutndJKEEf2Pm7zch9/1D77tvaaghQylxZtXKwP4VACytd/hY3jwlN4fTyRsvkItWCQNfU+6rSPZyAmRNHI7RRmHBGBsWuIFNUXCYa7lPJaXgWWlAse27M/RdDJ24ko/x7CMjuDeL/YAZTXu0rD6fvFFDN0nqAnN+WFs0Hb7zfs+vEUOlEQVn37O7MyzTX2vJuzrsQaSnZghVIu7LSMzRt79hOUlyNuI+Ioh6R1SVHuIdJJf8ga4JJYoCicB40yXNXxnBa1mxLB1n2X1HOUd/v4mIJ5ygFnT9hLiOyhBCHcL/+/RNBFZXkKCulzSPiezyI04TcILf1IIkhyBhGAkiTdl0DiudTMIIb6AnGe8zUU03ZAELdHyxvq92D7gW83A7WWRcIHJPXxOcKk9zSVNL7avBt4A1GSt6PF45mEUNJ4YjYJkHE7nyup3aV3E0wv4aJ7w3YOv0+c3lI+XWbqBpvjwwmBKZy6xbXHrmmflwiBeSeFQR9F7EVXNLahfs/yhNDWikuof497KDjYRdcTghZyjMF92yuo89mbqSvRnPH17M3Az1ML3w8S5rTGdatgQLgCR1IXS02BEOfmwoRy7tIR4Gb2pfbciJqwJ5SXhflbPES0u6lfe5IRqZSFwuoaQ0RyuSHK+/g8UU63tW3rL3dTQGeZqLF+MQXpijS6z7LSfv4C5WC8B/zU7g3E5ryJCJw4kUrA5Aiu3tYhTS08eqT0MuqywgmxkdsILSYtCnUhwIA4RH+OjalgU2PtJVwH1tdXqQMx8scm9pybeO8kgi1PpYBwrnSJ7x1MCwK3zhbbvw9SW10nUVedaS+El6/aONLW0r5uFQ0JZr+Tmlmw7zLX/bpnLgaUEl6B/F/t+SQ9s5Mwh3dRH9b5JOH/i+HVh/Dl8ZKZIMLJvuYW61SBFGfQy+2a+tHz+7V/XgQihlshos+3ttddaGhTjqP4rwIR1ZjaP9Sz0mCvtPUoNyzfVflDmXnSiHoVTmPP0c7/ZMqRP48mu9Z4V9vmtcRpEpmne6yNC5KJXRPuPE13NaE9nfmFQ9XJOmN5gEaEjn0q5aJ8sdqqT1lF2w0vvt/yYXP0WALuQvu9YP1rDAkyxRf88IMT7O2ERfPrdh/KO7igPiQhYamKtYZwW1ywa3zNfZv1K3ChLN/fhY5wqnV8g8IHc5S3ULqAaezv7Ba3yplrzZ+m/CeJxq4LhyPifWarQta88+1kVG2jCK1AG3Ez07WckjzK/+YUhTTe5TZuV5BgMyUdoo10k/MaSmDGo8rzBDH9BkWqC5nSsvJhG/tcSX255r6VYOh5m5Pw5gR9K2FO/g2F8JXX08aMCL/nHFuz+/B67kIKcbpvDeFP/j21NdRYe3c5POg4IEzHbdR7PqDUKF/cXvNor/DsEVmte0QImqcRL5MXzpaprSeNL4EuQpbm+T6hZbYS74f2uEtDMPAC9eEI7akHsKDULkj7a62iRRUPuRDwQNLehEuV4xlqcyNR8OLpOik74c4LOn6L8i9Wsb7U3u8JJ8L7gOBD9a/nKp70CLGCTo+m1kpedzpHXUbm6p+27THUfplL/QmFQHVfixUST7Lf3oc0xZdtES4AFGD7M0Iz7GrX4ZFBbZibLJPU1yLBkG8ghNHX276X03NK8DfEIfXtwG9TIph5/u8h8oVXWJuJtRGx6C0ewr8LlxXi/PJVTAsIt6bG9n1AHOU7gzhov4sQZCImMdZNNhfXoGvB3QS+f5oI1Awp0fosoEYEk4yJV/+8iDB530CppHIYU8oihSMFvhYo/zNLcz6BIkikOSeUlObF1DTj/ULxf51x1fciEcRTHGZCRKwdV3uIAqQlAtdvphaq7k9PiHdyOR3muNCIsAJz4PJemvBkvwj0UIqUF+d76dxbKMy8nDpfbBcgUyWbFXcTwSaXspqs5rObEBJunqv/bxKRTfdJtEmZYD9PmNTPJw4f6OidzHlVbonBdxCR1r8iXp/zPWpidndCUn1/wkd+os1D+JJJuZ0IVnyxvX+6rSdryQHlWJwTlptl3yWi5L9NBO02UsxTaUAdYbuECDZ9tJ3PLYSA2Eldg32B9eEBmq4YxSz4DPBZwn06g9CoDyViDiOC2W4gBPhFlLSYr9/dFF27nNCyiuzq+k7CnL2OYj3uIASluxHz7di3EFkDjQe1ABVNvIda8CwQpacrwP+guIXzBO4/ROBOsY2bCM36BaZTUb7eMSHw3mnr1j232j5EfZDH54/+uVljF52oPciC3ffoqSCnhZw5PRgm6eH9eHpEbXOEVcjIqRQHN801xgaCmE4jrItN7b27Cb/rBoJAtlNysxncL9Q6NhMbpaojKGae5v9fiFSA1rFAnHb6OVu/coRQUi2KEWjdmal0b1/i3dKnEoUcA4KIryCY6VJq4nBzHJuDhM1Sur8e5nXh5p/CQY6vuH+o50epTSZmtXMNpb7djWrSs97WLae8Ti9jHaRntSYF+/J4ec5KFWr9eW1rCccsXNSnlIbT/lAM3MVQrh2kjT0aq+u+gFwb6xvYWL8yy11rZSIVIt0X9kWOrf88Fw+guTDq2hi18TFmSU7N82AirXMA9fucdbroWiIFpWi73JOG0IpHUhhdeBoQDHdqWqcL1kz03o70W9e0Z7K0/P6A+lQR1NHnzDRd4M86EcsEzMJ2loDU813M6884jfm+y9JzweHCYoVy+MGtKVc6UNOFaHBkbbqe7VqPCzL1lYXMLEWU1+y0WO3JXGqsG9nmzovrUvkiBkeagglu34/T766x3IzIY7uJ5c+JCZapCZXUj39qk729C5aMbK3zzZTDDFB8sk1Eov/JtnYowZcDKcwrs8vx8jnqjfN5Op7chXCLRu2FX9cGMkGlfdTG99OtHs1pLfD9EeOs2P1Raoe179I2s/rXWpWCy/d9nC7abSj5Yt9jFwg+N5hefxZUDcWV1O9Zz3aZ7V3CI89BkPloDlhxc0AddXXsZoVvjiPCJZ4m4KZ3Q6lA8gl1bbCbwa6JJ0wTAtav5zdzJDdLeRcWWWPpnoJeuj4mggpPtfm55bKT0Lyqe/VxxkS1lMwwVaUJdhO+qkdufcOEI4+Qimkc1y5wPO84oTYdJ/aZmUDPdOE6g+dls7no83ZN5BaWryXTjwtst0DyGhY6rvm+Cj+5Lx1wUTCvsU/vKwsCv+/VXrov+sup0NyH97+aOe08qT5XYDra6Cal5y61YEc+TCNVSMp9ioFy8UEXknP/rg1z5FnPKgDjEWcnRjePu0wb0rUmPecppOdS/48f9bFCvLTsu/asGEz9n0XJx8qv0Zg7iUBXV9xBMEz3tU59OtG7QHXfTqlC9d8lGLt819XA1+pE28VwLticcWe5LZqPt/e5Q12J5Qzm83BaVTsJ2hF1RF/gEeTsLioL4czrCjHTnEMWzHmueZ4OlSvo6RqfpGtZfc+5wC4YrXE/t8sb1rWoSfrM19eaUzZL8u8VpsHHdB93njgpoqigM9mAiDzqORGU2h5IJOZlTmdT9R3U0flsruX1zSIAf67LJFtmbVhr/xx8jPXuQdf9Wde7+s24mXVt1ni5z1nzW402uu6tp8+1YLX5T/HCenN9P8yQAyaHU79TCoppuotaE8okmxAFHJLWuyjFCYosnkcd5JBp10MPM6Fn4PWDTMSHEikody0W28+TmfbXl4kXsr+UUoXkr8XZRGjfa5g2KXvoYVWYW7vJDz24b65a7v2oNeUSwYj/mSgNvIB4E8gJxLnXX6KY4OpTpYCqAfacrNr8Q0yvHn4IoWfg9YGneq4ljsmp4mlEHCHcQ6SF3kpUqwkkAJRu8KDSkDiO6P9lcVaAsIcepqA309YGD/c3RKmdjg56jnWOiCQrD+o+sgezPCD2e8QbGvzFCj5Wr4F7WBV6Bl4/iJnOo7xOxw8aDChv399AqTX2lJT6mCNeJfN6Sgoq5yp75u1hTegZeG3IucWdRC74DkqQyssPxdie7/QzsLcQfvHrrH/lE3MOtY9C97Aq9Ay8NmRTdkjULD8WeD91oYnSQDKfXateR/y7li3ECRMoJ07E3J4HzkUFPfQwBX0Qa23IpXli0puIty3sB/wE8ZK3R1L84x1tm8uBv6O8iABWL2LvoYd1g04j9TAb/GSTp3n8FI6fNHFwDdxYO7+3ngMDPfTQCb0JvTb4eV2vTc0vFciHKKCuwZVp7bW8faCqh/sEvQm9NrjZ7AcgxJx+LrmrFtbTQ87wfq+HHn4g6Bl4bcinlmDajM4niPIRQD86mU9J9dDDDww9A68PPD/rtc75TRPjGc/MOm/dQw/3CXofeH3QdbY3v1nTr+m311Hrmge6+lLJHu4T/H88L+/SGcwHKQAAAABJRU5ErkJggg==" alt="megalink">
+  <div class="eyebrow">Apresentação · dezembro de 2026</div>
+  <h1>Novo App do Cliente Megalink</h1>
+  <p class="lead" style="margin:0">Por que o novo app é melhor, o que muda em relação ao app atual e como ele ajuda a Megalink hoje, em um ano e nos próximos anos.</p>
+  <div class="meta-row"><span>Para: <b>Diretoria da Megalink Telecomunicações</b></span><span>Acompanha: <b>protótipo navegável</b></span></div>
+</div>
+
+<section>
+  <p class="quote">O app de hoje mostra a fatura.<br>O novo resolve o problema do cliente, avisa antes de ele ligar e ajuda a Megalink a receber.</p>
+</section>
+
+<div class="summary">
+  <h2>Em 5 pontos</h2>
+  <ul>
+    <li><b>Resolve em vez de só mostrar.</b> Hoje quase tudo termina em "fale com a gente". No novo, cada tela termina numa ação: pagar, desbloquear, trocar o Wi-Fi, testar a velocidade.</li>
+    <li><b>Avisa antes de o cliente ligar.</b> Falha no bairro, "a internet voltou", visita agendada e fatura chegando, direto no celular.</li>
+    <li><b>Feito a partir do que os clientes reclamam</b> nos apps de operadora: login difícil, lentidão, pagamento que falha, golpe.</li>
+    <li><b>Ajuda a receber em dia.</b> PIX com QR e copia e cola, "Já paguei" e pagar sem login, direto no celular.</li>
+    <li><b>A equipe mantém o controle.</b> O cliente não abre chamado sozinho: ele explica o problema em "Preciso de contato" e a Megalink retorna.</li>
+  </ul>
+</div>
+
+<section>
+  <h2>1. O app atual da Megalink</h2>
+  <p>Análise de todas as telas, incluindo o menu "Ver mais".</p>
+  <div class="cols">
+    <div class="c-g"><h3>O que funciona e continua</h3><ul>
+      <li>Contratos pendentes e aceitos, com assinatura digital</li>
+      <li>Desbloqueio, com o status de cada conexão</li>
+      <li>Várias conexões por cliente</li>
+      <li>Faturas e "Meus atendimentos"</li>
+      <li>Perfil</li>
+    </ul></div>
+    <div class="c-y"><h3>O que atrapalha</h3><ul>
+      <li>Termos de uso aparecem <b>em branco</b>, e o cliente aceita sem ler</li>
+      <li>Para quase tudo, é preciso ligar ou chamar no WhatsApp</li>
+      <li>Faturas e Atendimentos ficam escondidos em "Ver mais"</li>
+      <li>A oferta manda "entrar em contato" em vez de contratar</li>
+      <li>Nada informa se a internet está funcionando</li>
+      <li>Quase tudo termina em ligar ou chamar no WhatsApp</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>2. O que muda e por que vale a pena</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Diferença</th><th>App atual</th><th>Novo app</th><th>Por que vale a pena</th></tr></thead>
+    <tbody>
+      <tr><td><b>Tela inicial</b></td><td>Saudação, banner e faturas</td><td>Muda conforme a situação: em dia, bloqueado, sem internet, falha no bairro, contrato pendente</td><td class="why3">O cliente vê a resposta antes de perguntar</td></tr>
+      <tr><td><b>Pagar</b></td><td>Lista de faturas</td><td>PIX do MK com QR e copia e cola, confirmação na hora, "Já paguei" com foto do comprovante</td><td class="why3">2ª via é o pedido mais comum. Pagar rápido reduz atraso e bloqueio</td></tr>
+      <tr><td><b>Pagar sem login</b></td><td>Não tem</td><td>Só com CPF, direto na tela de entrada</td><td class="why3">"Não consigo entrar" é a reclamação nº 1 em apps de operadora<sup>[1][2]</sup></td></tr>
+      <tr><td><b>Falha no bairro</b></td><td>Não tem</td><td>Aviso com previsão de volta e notificação "a internet voltou"</td><td class="why3">Nas quedas, a maioria das ligações é para perguntar a mesma coisa. Avisar antes reduz ligações<sup>[3]</sup></td></tr>
+      <tr><td><b>Internet com problema</b></td><td>Não tem</td><td>Status online/offline, testar conexão, teste de velocidade explicado</td><td class="why3">Resolve casos simples sem visita e explica por que o Wi-Fi do celular não chega ao plano inteiro</td></tr>
+      <tr><td><b>Wi-Fi</b></td><td>Não tem</td><td>Trocar nome e senha no roteador da casa, ver aparelhos conectados, "esqueci a senha" pelo WPS</td><td class="why3">Pedido frequente que hoje ocupa o atendimento e às vezes vira visita</td></tr>
+      <tr><td><b>Visita técnica</b></td><td>"Meus atendimentos"</td><td>Status e data da visita, vindos do MK. Para mudar a data ou avisar que o técnico não veio, o cliente pede contato</td><td class="why3">Evita "quando o técnico vem?" sem tirar o controle da agenda da equipe</td></tr>
+      <tr><td><b>Preciso de contato</b></td><td>Só ligar ou chamar no WhatsApp</td><td>O cliente escolhe o setor, explica o problema, pode anexar foto e diz como e quando quer o retorno. O pedido chega no painel como tratativa</td><td class="why3">A equipe recebe o problema já descrito, decide se abre chamado e evita chamados abertos errado pelo cliente</td></tr>
+      <tr><td><b>Contrato</b></td><td>Assinatura, termos em branco</td><td>Aceite obrigatório no 1º acesso e em toda alteração de plano, com resumo simples e "o que muda"</td><td class="why3">Prova jurídica do aceite e menos "o que foi que eu assinei?"</td></tr>
+      <tr><td><b>Notificações</b></td><td>Não tem</td><td>Falha, internet voltou, visita agendada, fatura chegando</td><td class="why3">Chegam na hora e sem custo, ao contrário de SMS</td></tr>
+      <tr><td><b>Entrar</b></td><td>"Login" e senha</td><td>Usuário e senha claros, digital ou rosto, recuperar senha por WhatsApp, SMS ou e-mail</td><td class="why3">Quem entra fácil usa o app em vez de ligar</td></tr>
+      <tr><td><b>Achar as coisas</b></td><td>Menu "Ver mais"</td><td>Barra fixa e busca "O que você precisa?"</td><td class="why3">Só 30% das buscas em apps de telecom dão certo<sup>[4]</sup></td></tr>
+      <tr><td><b>Vendas</b></td><td>"Entre em contato"</td><td>Upgrade com aceite em 1 toque, "Quero contratar" com cobertura por CEP</td><td class="why3">Cada passo a mais é uma venda perdida</td></tr>
+      <tr><td><b>Segurança</b></td><td>—</td><td>Beneficiário e CNPJ na tela do PIX, aviso do falso técnico</td><td class="why3">Golpes acontecem<sup>[5]</sup> e viram ligação e prejuízo</td></tr>
+      <tr><td><b>Painel da Megalink</b></td><td>Não tem</td><td>Publicar aviso de falha, enviar notificações, tratar os pedidos de contato, ver aceites e resultados</td><td class="why3">O NOC avisa um bairro inteiro em segundos e a diretoria acompanha o resultado</td></tr>
+      <tr><td><b>Marca</b></td><td>App padrão</td><td>Logo, cores, contatos e as 13 cidades da Megalink</td><td class="why3">O cliente reconhece a empresa e confia mais</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>3. Como ajuda a Megalink ao longo do tempo</h2>
+  <div class="tl3">
+    <div><span class="when">Primeiros 3 meses</span><h3>Menos atrito</h3><ul>
+      <li>Erros do app atual corrigidos</li>
+      <li>PIX e "Já paguei" tiram parte dos pedidos de 2ª via e desbloqueio</li>
+      <li>Avisos de falha reduzem as ligações nas quedas</li>
+      <li>Aceites de contrato registrados com data, hora e versão</li>
+    </ul></div>
+    <div><span class="when">6 a 12 meses</span><h3>Hábito e dados</h3><ul>
+      <li>O cliente se acostuma a resolver pelo app</li>
+      <li>O atendimento fica com os casos que precisam de uma pessoa</li>
+      <li>Menos visitas para trocar senha ou reiniciar roteador</li>
+      <li>Pagamentos mais em dia e menos bloqueios</li>
+      <li>O painel mostra os bairros com mais falhas e os motivos de contato, para decidir com dados</li>
+    </ul></div>
+    <div><span class="when">1 a 3 anos</span><h3>Crescer com controle</h3><ul>
+      <li>A Megalink cresce em clientes sem precisar crescer o atendimento na mesma proporção</li>
+      <li>Canal de vendas próprio: upgrade e novas cidades</li>
+      <li>Cliente bem atendido cancela menos</li>
+      <li>Novos serviços entram no app quando a Megalink quiser</li>
+      <li>Regras da Anatel e da LGPD já atendidas pelo app</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>4. O que os clientes dizem dos apps de operadora</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Reclamação ou elogio</th><th>Resposta no novo app</th></tr></thead>
+    <tbody>
+      <tr><td>"Não consigo entrar": código que não chega, senha que não reseta<sup>[1][2]</sup></td><td>Pagar sem login, digital, recuperar senha por 3 canais</td></tr>
+      <tr><td>App lento, trava<sup>[1][6]</sup></td><td>App leve, que funciona pelo 4G quando a internet de casa cai</td></tr>
+      <tr><td>Pagamento que falha<sup>[7]</sup></td><td>PIX do MK, confirmação na hora, foto do comprovante</td></tr>
+      <tr><td>Elogio: "mandei a foto do boleto e a internet voltou em minutos"<sup>[7]</sup></td><td>Mantido</td></tr>
+      <tr><td>Propaganda e pop-ups<sup>[6]</sup></td><td>Nenhum pop-up</td></tr>
+      <tr><td>Labirinto entre app e WhatsApp<sup>[8]</sup></td><td>"Preciso de contato": o cliente explica uma vez e a equipe retorna. Quem preferir chama no WhatsApp do setor, com a mensagem pronta</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>5. O MK continua sendo a base</h2>
+  <div class="steps">
+    <div><b>App</b><span>O que o cliente vê e usa no celular.</span></div>
+    <div><b>Servidor do app</b><span>Faz a ponte com o MK, envia as notificações e guarda o que é só do app: avisos de falha, aceites registrados, preferências e avaliações.</span></div>
+    <div><b>Sistema MK</b><span>Continua a fonte oficial: cadastro, contratos, faturas, PIX, chamados e desbloqueio.</span></div>
+  </div>
+  <div class="note" style="background:var(--accent-soft)"><b style="color:var(--accent)">Por que não só pedir ao MK para melhorar o app dele?</b><br>O MK continua como sistema de gestão. O app dele é padrão, igual para todos os provedores, e a Megalink não decide o que entra nele. O app próprio mantém tudo o que já funciona e acrescenta o que o padrão não tem: aviso de falha no bairro, Wi-Fi no roteador da casa, pagar sem login, aceite com "o que muda" e o painel interno.</div>
+</section>
+
+<section>
+  <h2>6. O que fica de fora de propósito</h2>
+  <ul class="plain">
+    <li><b>Rastrear o técnico em tempo real, chatbot com IA, "indique e ganhe":</b> não trazem retorno suficiente.</li>
+    <li><b>Tela de TV no app:</b> não é prioridade agora.</li>
+    <li><b>Pagar pelo Open Finance:</b> o PIX do MK já resolve.</li>
+    <li><b>Pop-ups e propaganda:</b> afastam o cliente.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. O que precisamos confirmar com a TI</h2>
+  <ul class="plain">
+    <li><b>API do MK:</b> qual versão (MK Solutions ou MK-Auth), se está liberada e se lê e grava faturas e PIX, contratos e aceite, chamados, desbloqueio e status da conexão.</li>
+    <li><b>Roteador preto:</b> modelo e firmware, para testar a troca de Wi-Fi e a lista de aparelhos.</li>
+    <li><b>Mini ONU X11:</b> confirmar que não tem Wi-Fi e qual roteador o cliente usa (o "Ultra Wi-Fi" é da Megalink?).</li>
+    <li><b>Aviso de falha:</b> como o NOC registra as quedas por bairro hoje.</li>
+    <li><b>Números de atendimento:</b> contatos por mês e os 10 maiores motivos, para medir o resultado.</li>
+  </ul>
+  <div class="note"><b>Atenção:</b> regras de bloqueio e cancelamento seguem o regulamento da Anatel (RGC)<sup>[9]</sup>. O jurídico da Megalink deve validar os textos do contrato no app.</div>
+</section>
+
+<details class="src">
+  <summary>Fontes</summary>
+  <ol class="src">
+    <li><a href="https://appimp.app/c/telecom-and-mobile-carrier-apps" target="_blank" rel="noopener">App Imp: do que usuários reclamam em apps de operadora</a></li>
+    <li><a href="https://www.reclameaqui.com.br/ligga-telecom/nao-consigo-acesso-a-area-do-cliente-app-login-nem-a-fatura_6V1_2XhBXDDiJise/" target="_blank" rel="noopener">Reclame Aqui: sem acesso ao app, login e fatura</a> · <a href="https://www.reclameaqui.com.br/vero-internet/nao-da-pra-acessar-o-app-pra-pegar-a-fatura_oERhLn1Lknrgqyjc/" target="_blank" rel="noopener">não dá para acessar o app para pegar a fatura</a></li>
+    <li><a href="https://www.casestudies.com/company/kubra/case-study/entergy-customer-case-study" target="_blank" rel="noopener">Estudo de caso Entergy/KUBRA: 18% menos ligações com aviso proativo</a> <span>· material de fornecedor, setor de energia</span></li>
+    <li><a href="https://www.jdpower.com/business/news/your-telecom-mobile-app-is-falling-short/" target="_blank" rel="noopener">J.D. Power: apps de telecom ficam atrás de outros setores</a></li>
+    <li><a href="https://tecnoblog.net/comunidade/t/vivo-pede-desculpas-e-promete-apuracao-rigorosa-apos-golpe-do-tecnico-viralizar/160876" target="_blank" rel="noopener">Tecnoblog: golpe do falso técnico</a></li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.nvt.cs&hl=pt_BR" target="_blank" rel="noopener">Google Play: avaliações do app Minha Claro</a></li>
+    <li><a href="https://allbestapps.pt/android/brisacliente" target="_blank" rel="noopener">Avaliações do app Brisacliente</a> · <a href="https://www.reclameaqui.com.br/brisanet-telecomunicacoes/aplicativo-horroroso-nao-paga-fatura-com-cartao-de-credito-sem-dar-erro-e_E4XjtHYtJCrL5Uw2/" target="_blank" rel="noopener">Reclame Aqui: app não paga com cartão</a></li>
+    <li><a href="https://www.reclameaqui.com.br/vivo-celular-fixo-internet-tv/difildade-na-obtencao-da-2-via-da-conta-para-pagamento_3hZJo_z9awLWR_0t/" target="_blank" rel="noopener">Reclame Aqui: labirinto entre app, WhatsApp e e-mail</a></li>
+    <li><a href="https://www.normasbrasil.com.br/norma/resolucao-765-2023_451747.html" target="_blank" rel="noopener">Resolução Anatel 765/2023</a> · <a href="https://teletime.com.br/05/12/2024/anatel-flexibiliza-regulamento-do-consumidor-de-telecom-entenda-mudancas/" target="_blank" rel="noopener">Teletime: alterações de dez/2024</a></li>
+  </ol>
+</details>
+</main>

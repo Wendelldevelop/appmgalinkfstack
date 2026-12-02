@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E3661">
+<title>Novo App Megalink · Protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Nunito:ital,wght@1,800;1,900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E3661; --navy-2:#1E3661; --navy-deep:#0A1B38; --sky:#00ACD8; --gold:#E4A700; --bg:#F3F4F6; --card:#fff; --ink:#0f1b2d; --muted:#5b6b82;
+  --line:#e3e9f1; --ok:#12a150; --ok-bg:#e5f6ec; --warn:#d97706; --warn-bg:#fff4e0; --bad:#d92d20; --bad-bg:#fdecea;
+  --page:#dfe6ef;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+.wrap{display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:28px 16px;flex-wrap:wrap}
+/* side panels */
+.panel{width:330px;max-width:100%;display:flex;flex-direction:column;gap:16px}
+.box{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(15,27,45,.06)}
+.box h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.brandtitle{font-size:22px;font-weight:800;color:var(--navy);line-height:1.2}
+.brandtitle small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:6px}
+.scen{display:flex;flex-direction:column;gap:8px}
+.scen button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center}
+.scen button.on{border-color:var(--navy);background:#eaf0fa;color:var(--navy);font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.why h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+.why p{font-size:14px;line-height:1.55;color:#33435a;margin-bottom:10px}
+.why ul{padding-left:18px;font-size:14px;line-height:1.55;color:#33435a}
+.why li{margin-bottom:6px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#e6f6fd;color:#0b6a92;margin-bottom:8px}
+.old{font-size:13px;background:#fff7ed;border-left:3px solid var(--warn);padding:8px 10px;border-radius:6px;color:#6b4a12;margin-top:6px}
+/* phone */
+.phone{width:390px;height:800px;background:#0b0f17;border-radius:48px;padding:12px;box-shadow:0 30px 60px rgba(15,27,45,.25);flex:none;max-width:100%}
+.screen{position:relative;width:100%;height:100%;background:var(--bg);border-radius:38px;overflow:hidden;display:flex;flex-direction:column}
+.status{height:40px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:600;background:transparent;position:absolute;top:0;left:0;right:0;z-index:5}
+.status.light{color:#fff}
+.status:not(.light){background:rgba(255,255,255,.94)}
+.status.light{background:var(--navy)}
+.status.lockbar{background:transparent}
+.view{flex:1;overflow-y:auto;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.tabs{flex:none;height:78px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#8795a8;width:64px}
+.tabs button.on{color:var(--navy)}
+.tabs svg{width:24px;height:24px}
+/* common pieces */
+.hero{background:var(--navy);color:#fff;padding:56px 20px 70px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#c9ccd3;color:#fff;display:grid;place-items:center;font-size:20px;font-weight:500;flex:none}
+.hero .row{display:flex;justify-content:space-between;align-items:center}
+.hello{font-size:15px;opacity:.85}
+.name{font-size:22px;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px}
+.chip.ok{background:rgba(18,161,80,.18);color:#7ef0ad}
+.chip.bad{background:rgba(217,45,32,.25);color:#ffb4ad}
+.chip.warn{background:rgba(217,119,6,.25);color:#ffd28a}
+.pulse{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(126,240,173,.6)}70%{box-shadow:0 0 0 8px rgba(126,240,173,0)}100%{box-shadow:0 0 0 0 rgba(126,240,173,0)}}
+.plan{margin-top:14px;font-size:13px;opacity:.9}
+.content{padding:0 16px 24px;margin-top:-50px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(15,27,45,.06)}
+.card h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.big{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:999px;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:var(--navy);color:#fff;margin-top:12px}
+.btn.ghost{background:#eef3fa;color:var(--navy)}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.okb{background:var(--ok)}
+.btn.sm{padding:10px;font-size:14px;margin-top:8px}
+.alert{border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45}
+.alert b{display:block;font-size:14px;margin-bottom:2px}
+.alert.warn{background:var(--warn-bg);color:#7a4a05}
+.alert.bad{background:var(--bad-bg);color:#8a1c14}
+.alert.info{background:#e6f6fd;color:#0b5677}
+.alert .ic{font-size:20px;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa{background:#fff;border-radius:16px;padding:14px;text-align:left;box-shadow:0 2px 8px rgba(15,27,45,.06);display:flex;flex-direction:column;gap:8px}
+.qa .i{width:38px;height:38px;border-radius:12px;background:#eaf0fa;display:grid;place-items:center;color:var(--navy)}
+.qa .i svg{width:20px;height:20px}
+.qa b{font-size:14px}
+.qa span{font-size:12px;color:var(--muted)}
+.pill{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;display:inline-block}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.info{background:#eaf0fa;color:var(--navy)}
+.offer{background:var(--sky);color:#fff;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(15,27,45,.12)}
+.offer .in{padding:18px 16px 16px;text-align:center}
+.offer b{font-size:20px;display:block;font-weight:700}
+.offer p{font-size:14px;opacity:.95;margin-top:4px}
+.offer .btn{background:var(--gold);color:var(--navy-deep);font-weight:700}
+.offer .foot{background:var(--navy-deep);padding:10px;display:flex;justify-content:center;align-items:baseline;gap:6px;color:#fff;font-size:15px}
+.top{background:#fff;padding:52px 16px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.top h1{font-size:19px;font-weight:700;color:var(--navy)}
+.back{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--navy)}
+.pad{padding:16px;display:flex;flex-direction:column;gap:12px}
+.list .it{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list .it:last-child{border-bottom:0}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.field label{font-size:12px;font-weight:600;color:var(--muted)}
+.field input{border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px;outline:none;background:#fff}
+.field input:focus{border-color:var(--navy)}
+.seg{display:flex;font-size:13px;background:#e6ebf2;border-radius:12px;padding:4px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;font-size:inherit;font-weight:600;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.qr{width:190px;height:190px;margin:8px auto;display:block}
+.code{font-family:ui-monospace,monospace;font-size:11px;background:#f3f6fa;border-radius:10px;padding:10px;word-break:break-all;color:#33435a}
+.toggle{width:46px;height:28px;border-radius:99px;background:#cfd8e3;position:relative;flex:none;transition:.2s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.toggle.on{background:var(--ok)}
+.toggle.on::after{left:21px}
+.step{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:14px}
+.st{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none;background:#eef2f7;color:#8795a8}
+.st.ok{background:var(--ok-bg);color:var(--ok)}
+.st.bad{background:var(--bad-bg);color:var(--bad)}
+.st.run{border:3px solid #dbe4f0;border-top-color:var(--navy);animation:spin 0.8s linear infinite;background:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tl{position:relative;padding-left:26px}
+.tl .e{position:relative;padding-bottom:16px;font-size:13px}
+.tl .e::before{content:"";position:absolute;left:-21px;top:3px;width:12px;height:12px;border-radius:50%;background:#cfd8e3}
+.tl .e.done::before{background:var(--ok)}
+.tl .e.now::before{background:var(--sky);box-shadow:0 0 0 4px rgba(31,182,239,.25)}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:20px;width:2px;background:#e3e9f1}
+.tl .e b{display:block;font-size:14px}
+.tl .e span{color:var(--muted)}
+.cat{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:14px;text-align:left;width:100%;box-shadow:0 2px 6px rgba(15,27,45,.05);font-size:14px;font-weight:600}
+.cat .e{font-size:22px}
+.cat small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.toast{position:absolute;left:50%;top:50px;transform:translateX(-50%) translateY(-20px);background:#0f1b2d;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sheet-bg{position:absolute;inset:0;background:rgba(10,20,35,.45);z-index:15;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:20px 18px 28px;max-height:85%;overflow:auto}
+.sheet h3{font-size:18px;margin-bottom:6px;color:var(--navy)}
+.login{background:#fff;min-height:100%;padding:70px 24px 24px;display:flex;flex-direction:column}
+.mlogo{font-family:Nunito,Roboto,sans-serif;font-weight:900;font-style:italic;letter-spacing:-.035em;line-height:1;color:#111;white-space:nowrap}
+.mlogo .l{font-family:Pacifico,cursive;font-style:normal;font-weight:400;font-size:1.12em;margin:0 .01em 0 .03em;letter-spacing:0}
+.mlogo.w{color:#fff}
+.lcard{background:#fff;padding:52px 16px;display:grid;place-items:center}
+.lbox{background:#fff;border-radius:10px;padding:22px 18px;margin:16px 16px 0;box-shadow:0 1px 3px rgba(15,27,45,.06)}
+.lbox h2{text-align:center;font-size:20px;font-weight:500;margin-bottom:18px}
+.ofield{border:1.5px solid #9aa1ab;border-radius:6px;padding:15px 14px;font-size:16px;width:100%;background:#fff;outline:none;margin-bottom:14px;font-family:inherit}
+.ofield:focus{border-color:var(--navy)}
+.ou{display:flex;align-items:center;gap:12px;color:#333;font-size:14px;margin:16px 0}.ou::before,.ou::after{content:"";flex:1;height:1px;background:#e5e7eb}
+.btn.outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.speed{display:flex;gap:10px;margin-top:8px}
+.speed div{flex:1;background:#f3f6fa;border-radius:12px;padding:12px;text-align:center}
+.speed b{font-size:22px;display:block}
+.speed span{font-size:11px;color:var(--muted)}
+.dev{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dev:last-child{border-bottom:0}
+.dev .ic{font-size:22px;width:38px;height:38px;border-radius:12px;background:#f3f6fa;display:grid;place-items:center}
+.dev .t{flex:1;font-size:14px;font-weight:600}
+.dev .t small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.bars{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:10px}
+.bars div{flex:1;background:#dbe6f5;border-radius:4px 4px 0 0}
+.bars div.cur{background:var(--navy)}
+@media (max-width:820px){.panel{width:390px}}
+.vb{display:block;font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:12px;line-height:1.45}
+.vb b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.vb.g{background:#e5f6ec;color:#0b5e30}.vb.b{background:#eaf0fa;color:#16335f}.vb.y{background:#fff4e0;color:#7a4a05}
+.det{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.det summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--navy);padding:4px 0;list-style:none}
+.det summary::-webkit-details-marker{display:none}
+.det summary::after{content:" ▾"}
+.det p{font-size:13px;color:#33435a;line-height:1.5;margin-top:6px}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.tec{display:flex;gap:12px;align-items:center;background:#f3f6fa;border-radius:14px;padding:12px;margin-top:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.tec b{font-size:14px;display:block}.tec span{font-size:12px;color:var(--muted)}
+.code4{font-family:ui-monospace,monospace;font-weight:800;font-size:18px;letter-spacing:.2em;color:var(--navy)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.slots button{border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:13px;font-weight:600;text-align:left}
+.slots button small{display:block;color:var(--muted);font-weight:400}
+.ctag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--warn-bg);color:var(--warn)}
+.ctag.ok{background:var(--ok-bg);color:var(--ok)}
+.ctitle{font-size:21px;font-weight:800;line-height:1.25;margin-top:10px}
+.cinfo{display:flex;gap:10px;background:#eef3fa;border-radius:14px;padding:12px;font-size:13px;line-height:1.45;color:#33435a}
+.cinfo svg{flex:none;color:var(--navy);margin-top:1px}
+.rc{display:flex;gap:12px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(15,27,45,.06)}
+.rc .i{width:36px;height:36px;border-radius:50%;background:#eef3fa;color:var(--navy);display:grid;place-items:center;flex:none}
+.rc .i svg{width:18px;height:18px}
+.rc b{display:block;font-size:14px;margin-bottom:2px}
+.rc p{font-size:13px;color:#33435a;line-height:1.45}
+.chg{background:#eef3fa;border-radius:16px;padding:14px 16px}
+.chg b{font-size:14px;color:var(--navy)}
+.chg ul{padding-left:18px;margin-top:6px;font-size:13px;line-height:1.6;color:#33435a}
+.doc{background:#fff;border-radius:16px;padding:16px;font-size:13px;line-height:1.65;color:#33435a}
+.doc h5{font-size:13px;color:var(--ink);margin:12px 0 2px}
+.abar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 16px rgba(15,27,45,.06)}
+.abar label{display:flex;gap:10px;align-items:center;font-size:14px}
+.abar input{width:20px;height:20px;accent-color:var(--navy)}
+.abar .row2 .btn{margin-top:0}
+.linkbtn{color:var(--navy);font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.lock{position:absolute;inset:0;z-index:12;background:linear-gradient(170deg,#0d2a52 0%,#1f4a86 45%,#1fb6ef 100%);color:#fff;display:flex;flex-direction:column;padding:56px 14px 18px;overflow-y:auto}
+.lock .clock{font-size:64px;font-weight:300;text-align:center;letter-spacing:-.02em;line-height:1}
+.lock .date{text-align:center;font-size:15px;opacity:.85;margin:6px 0 18px}
+.nt{background:rgba(255,255,255,.88);color:#0f1b2d;border-radius:18px;padding:12px;display:flex;gap:10px;text-align:left;width:100%;margin-bottom:8px;backdrop-filter:blur(8px)}
+.nt .ai{width:34px;height:34px;border-radius:50%;background:transparent;overflow:hidden;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none;font-style:italic}
+.nt b{font-size:13px;display:flex;justify-content:space-between}.nt b span{font-weight:400;color:#6b7a90;font-size:12px}
+.nt p{font-size:13px;line-height:1.35;margin-top:2px}
+.dock{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 6px 4px}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#fff}
+.dock .ic{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:24px}
+.dock .ic.ml{background:#fff;color:var(--navy);font-weight:800;font-style:italic;font-size:15px;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.banner{position:absolute;left:10px;right:10px;top:46px;z-index:25;transform:translateY(-140%);transition:transform .35s;cursor:pointer}
+.banner.show{transform:translateY(0)}
+.banner .nt{background:#fff;box-shadow:0 10px 30px rgba(15,27,45,.25)}
+.bio{width:84px;height:84px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;background:#eef3fa;color:var(--navy);font-size:40px}
+.bio.scan{animation:pz 1s ease-in-out infinite}
+@keyframes pz{50%{box-shadow:0 0 0 12px rgba(22,51,95,.12)}}
+.bank{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.bank button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:10px 4px;border:1.5px solid var(--line);border-radius:14px}
+.bank .av{width:40px;height:40px;font-size:14px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(15,27,45,.08)}
+.search input{border:0;outline:none;flex:1;font:inherit;font-size:15px;background:transparent}
+.sres{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(15,27,45,.08);padding:4px 14px}
+.ctrsel{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;align-items:center;gap:6px;margin-top:12px;background:rgba(255,255,255,.14);border-radius:99px;padding:7px 12px;font-size:13px;color:#fff}
+.safe{display:flex;gap:10px;align-items:flex-start;background:var(--ok-bg);color:#0b5e30;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-top:12px}
+.thin{font-size:12px;color:var(--muted);text-align:center;margin-top:-4px}
+.stars{display:flex;justify-content:center;gap:8px;font-size:34px;margin:12px 0}
+.stars button{color:#cfd8e3}.stars button.on{color:var(--gold)}
+.screen.bigtxt .view{zoom:1.15}
+.pnl{position:fixed;inset:0;z-index:100;background:rgba(10,20,35,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 16px}
+.pnlbox{background:#f5f7fb;border-radius:18px;max-width:1040px;width:100%;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pnlbox h2{font-size:22px;color:var(--navy)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.kpi{background:#fff;border-radius:14px;padding:14px}.kpi b{display:block;font-size:26px;color:var(--navy)}.kpi span{font-size:12px;color:var(--muted)}
+.pcard{background:#fff;border-radius:14px;padding:16px}.pcard h3{font-size:15px;margin-bottom:10px;color:var(--navy)}
+.pcard select,.pcard input,.pcard textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-bottom:8px}
+.ptable{width:100%;border-collapse:collapse;font-size:13px}.ptable td,.ptable th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.lg{min-height:100%;background:var(--bg);display:flex;flex-direction:column}
+.lg-top{position:relative;background:linear-gradient(165deg,var(--navy) 0%,#16294d 60%,var(--navy-deep) 100%);padding:78px 24px 86px;overflow:hidden;text-align:center;color:#fff}
+.lg-fibra{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.lg-fibra path{fill:none;stroke:var(--sky);stroke-width:1.4;stroke-linecap:round}
+.lg-fibra circle{fill:#7fe3ff;filter:drop-shadow(0 0 4px #7fe3ff)}
+.lg-brand{position:relative}
+.lg-brand p{margin-top:12px;font-size:14px;line-height:1.45;opacity:.85}
+.lg-card{position:relative;margin:-52px 16px 0;background:#fff;border-radius:24px;padding:24px 18px 20px;box-shadow:0 12px 30px rgba(10,27,56,.14)}
+.lg-card h2{font-size:20px;font-weight:700;margin-bottom:16px;color:var(--ink)}
+.lf{display:flex;align-items:center;gap:10px;background:#F3F5F9;border:1.5px solid transparent;border-radius:14px;padding:0 12px;margin-bottom:12px;transition:.15s}
+.lf:focus-within{border-color:var(--navy);background:#fff}
+.lf input{flex:1;border:0;background:transparent;outline:none;font:inherit;font-size:16px;padding:15px 0;min-width:0}
+.lf-ic,.lf-eye{color:#8a97aa;display:grid;place-items:center}.lf-ic svg,.lf-eye svg{width:20px;height:20px}
+.lg-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#3b4758}
+.lg-row label{display:flex;gap:8px;align-items:center}.lg-row input{width:18px;height:18px;accent-color:var(--navy)}
+.lg-link{color:var(--navy);font-weight:700;font-size:14px}
+.lg-bio{width:52px;flex:none;border-radius:50%;background:#EEF3FA;color:var(--navy);display:grid;place-items:center}.lg-bio svg{width:26px;height:26px}
+.lg-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.lg-tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.lg-tiles span{font-size:20px}.lg-tiles b{font-size:14px;color:var(--navy)}.lg-tiles small{font-size:12px;color:var(--muted)}
+.lg-foot{text-align:center;font-size:13px;color:var(--muted);margin:18px 16px 24px;line-height:1.7}.lg-foot b{color:var(--navy);cursor:pointer}
+.tour{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.tour .tt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+.tour h3{font-size:16px;color:var(--navy)}
+.tour p{font-size:13.5px;line-height:1.5;color:#33435a}
+.tour .tb{display:flex;gap:8px}
+.tour .tb button{flex:1;padding:10px;border-radius:10px;font-weight:700;font-size:13px;border:1.5px solid var(--line)}
+.tour .tb button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tour .dots{display:flex;gap:4px;flex-wrap:wrap}.tour .dots i{width:8px;height:8px;border-radius:50%;background:#d5dde8}.tour .dots i.on{background:var(--navy)}
+.tour .reset{font-size:12.5px;color:var(--muted);text-decoration:underline;align-self:flex-start}
+.demo-fab,.tourbar{display:none}
+.demo-drawer{position:fixed;inset:0;z-index:200;background:rgba(10,20,35,.55);display:flex;align-items:flex-end}
+.demo-drawer[hidden]{display:none}
+.demo-in{background:var(--page);width:100%;max-height:88dvh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.demo-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px;font-size:16px;color:var(--navy)}
+.demo-head button{width:36px;height:36px;border-radius:50%;background:#fff;font-size:16px}
+#drawerbody{display:flex;flex-direction:column;gap:12px}
+#drawerbody .panel{width:100%;display:flex}
+@media (max-width:600px){
+  body{background:var(--bg)}
+  .wrap{padding:0;gap:0;display:block}
+  .wrap>aside{display:none}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
+  .screen{border-radius:0}
+  .status{display:none}
+  .top{padding-top:14px}
+  .hero{padding-top:22px}
+  .lg-top{padding-top:46px}
+  .view [style="height:52px"]{height:12px!important}
+  .lock{padding-top:36px}
+  .tabs{height:auto;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .toast{top:12px}
+  .view{padding-bottom:64px}
+  .banner{top:10px}
+  input,textarea,select{font-size:16px!important}
+  .demo-fab{display:flex;align-items:center;gap:6px;position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:120;background:var(--navy-deep);color:#fff;font-weight:700;font-size:13px;padding:10px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(10,27,56,.35);opacity:.92}
+  .tourbar:not([hidden]){display:flex;position:fixed;left:12px;right:84px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:120;background:#fff;border-radius:99px;box-shadow:0 6px 18px rgba(10,27,56,.25);align-items:center;gap:6px;padding:4px}
+  .tourbar button{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;flex:none}
+  .tourbar span{flex:1;font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="panel" id="pleft">
+    <div class="box">
+      <div class="brandtitle"><div id="plogo" style="margin-bottom:10px"></div>Novo App do Cliente<small>Protótipo navegável · proposta para a diretoria Megalink</small></div>
+      <div class="tour" id="tour"></div>
+    </div>
+    <div class="box">
+      <h2>Simular situação do cliente</h2>
+      <div class="scen" id="scen"></div>
+      <p class="sub" style="margin-top:10px">A tela inicial se adapta sozinha à situação de cada cliente.</p>
+    </div>
+    <div class="box">
+      <h2>O que só o app faz</h2>
+      <div class="scen">
+        <button onclick="showLock()"><span class="dot" style="background:#1fb6ef"></span>Celular bloqueado: notificações e ícone</button>
+        <button onclick="pushDemo()"><span class="dot" style="background:#12a150"></span>Receber notificação com o app aberto</button>
+        <button onclick="painel()"><span class="dot" style="background:#E4A700"></span>Painel interno da Megalink</button>
+      </div>
+      <h2 style="margin-top:16px">Equipamento do cliente</h2>
+      <div class="scen" id="eqsel">
+        <button data-e="hg"><span class="dot" style="background:#111"></span>Roteador com Wi-Fi e telefone (preto)</button>
+        <button data-e="x11"><span class="dot" style="background:#ccc"></span>Mini ONU X11 (sem Wi-Fi)</button>
+        <button data-e="4g"><span class="dot" style="background:#d97706"></span>Cliente fora de casa (4G)</button>
+      </div>
+      <p class="sub" style="margin-top:10px">Toque numa notificação para abrir a tela certa do app.</p>
+    </div>
+    <div class="box">
+      <h2>Teste com clientes</h2>
+      <p class="sub" style="margin-bottom:8px">Peça para o cliente fazer, sem ajuda. Anote se conseguiu e onde travou.</p>
+      <ol style="padding-left:18px;font-size:13.5px;line-height:1.6;color:#33435a;display:flex;flex-direction:column;gap:4px">
+        <li>Entrar no app e aceitar o contrato</li>
+        <li>Pagar a fatura de dezembro com PIX</li>
+        <li>Trocar a senha do Wi-Fi</li>
+        <li>Ver quando é a visita técnica</li>
+        <li>Pedir contato porque a internet cai à noite</li>
+      </ol>
+      <button class="reset" style="margin-top:10px;font-size:12.5px;color:var(--muted);text-decoration:underline" onclick="resetDemo();S.tourI=-1;render();renderTour();closeDemo()">Reiniciar o app para o próximo cliente</button>
+    </div>
+  </aside>
+
+  <div class="phone"><div class="screen" id="screen">
+    <div class="status" id="sbar"><span>9:41</span><span>●●● 5G ▮</span></div>
+    <div class="view" id="view"></div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="toast" id="toast"></div>
+  </div></div>
+
+  <aside class="panel" id="pright">
+    <div class="box why" id="why"></div>
+  </aside>
+</div>
+<button class="demo-fab" id="fab" onclick="openDemo()" aria-label="Abrir controles da demonstração">☰ Demo</button>
+<div class="tourbar" id="tourbar" hidden></div>
+<div class="demo-drawer" id="drawer" hidden><div class="demo-in"><div class="demo-head"><b>Controles da demonstração</b><button onclick="closeDemo()" aria-label="Fechar">✕</button></div><div id="drawerbody"></div><p class="sub" style="text-align:center;margin:10px 0 24px">Protótipo de demonstração · não é o app oficial</p></div></div>
+
+<script>
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  bill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>',
+  rocket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.5"/></svg>',
+  back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>',
+  chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa8bb" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>'
+};
+
+const S = {
+  logged:false, scenario:'contrato', tab:'home', stack:[],
+  pixAuto:false, ssid:'MEGALINK_WENDELL', pass:'casa2026!',
+  devices:[
+    {n:'iPhone de Wendell',t:'5 GHz · forte',e:'📱',p:false},
+    {n:'Smart TV Sala',t:'5 GHz · forte',e:'📺',p:false},
+    {n:'Notebook trabalho',t:'Cabo',e:'💻',p:false},
+    {n:'Celular Júnior',t:'2.4 GHz · médio',e:'📱',p:false},
+    {n:'Alexa Cozinha',t:'2.4 GHz · fraco',e:'🔊',p:false}
+  ],
+  pending:true, later:false, trat:[], cctx:{dep:'Suporte técnico',assunto:''}, ccanal:'WhatsApp', chora:'Tarde', equip:'hg', atHome:true, wstep:0, ctr:0, install:false, bigtxt:false, rated:false, price:119.90, change:null, accepted:{v:'2.1',at:'10/03/2026 · 19:42'}, ctab:0, readFull:false,
+  tickets:[{id:'2026113001842',cat:'Visita técnica · Sem conexão',status:'Visita agendada',open:true,slot:'Hoje, 13h–17h'},{id:'2026110704417',cat:'Financeiro · Dúvida na fatura',open:false,asked:true}],
+  vencDay:10, phone:'(11) 9 8765-4321', email:'wendell@exemplo.com', notif:{venc:true,falha:true,voltou:true,tec:true,oferta:false}, bio:false, onboarded:false, lockView:false,
+  plan:'700 Mega', contractSigned:false
+};
+
+const SCEN = {
+  normal:{l:'Tudo em dia',c:'#12a150'},
+  vencida:{l:'Fatura vencida / bloqueado',c:'#d92d20'},
+  offline:{l:'Cliente sem internet',c:'#d97706'},
+  manut:{l:'Falha/manutenção no bairro',c:'#1fb6ef'},
+  contrato:{l:'1º acesso: contrato obrigatório',c:'#16335f'},
+  atualizado:{l:'Plano alterado na loja: novo aceite',c:'#7c3aed'}
+};
+
+/* Painel "por quê" — texto que explica cada tela para a diretoria */
+const WHY = {
+  login:{tag:'Acesso',t:'Usuário e senha, depois digital ou rosto',p:['No 1º acesso o cliente entra com o usuário e a senha enviados pela Megalink.','Logo depois, o app oferece <b>entrar com digital ou rosto</b>. Nas próximas vezes ele abre a central sem digitar a senha. Quem esquece a senha não liga, e quem entra fácil usa mais.','"Esqueci a senha" e "Não recebeu seu usuário?" resolvem os problemas de acesso sem atendente.'],old:'Hoje: o campo diz só "Login", sem explicar o que é, e é preciso digitar a senha.'},
+  contato:{tag:'Atendimento',t:'Preciso de contato',p:['O cliente <b>não abre chamado</b> e não muda a visita sozinho. Ele explica o problema e a Megalink decide o que fazer.','O pedido chega ao <b>painel interno como tratativa</b>: setor, o que o cliente escreveu, foto (se houver), canal e melhor horário.','A equipe liga ou chama no WhatsApp e, se precisar, abre o chamado no MK.','O cliente acompanha o pedido em Suporte e recebe uma notificação quando alguém assumir.']},
+  novo:{tag:'Atendimento',t:'Falar com a Megalink',p:['Três setores: <b>Suporte técnico, Financeiro e Atendimento</b>. O cliente pode escolher um assunto ou só o setor.','A mensagem já sai pronta no WhatsApp, e a Megalink pode usar o setor escrito na mensagem para direcionar à fila certa.','Antes do suporte, o app sugere testar a conexão, que resolve muitos casos na hora.']},
+  speed:{tag:'Autoatendimento',t:'Teste de velocidade',p:['O cliente mede a velocidade sem baixar outro app, e o resultado vem com explicação.','O texto explica que no Wi-Fi o celular não chega ao plano inteiro. Isso evita a reclamação "contratei 700 e só chega 300".','Se não houver conexão, leva direto ao "Testar conexão".']},
+  pagarcpf:{tag:'Voz do cliente',t:'Pagar sem fazer login',p:['A reclamação nº 1 em apps de operadora é <b>não conseguir entrar</b>: código que não chega, senha que não reseta. Quem só quer pagar não pode ficar travado no login.','Só com CPF, mostra a fatura, o PIX e o beneficiário. O nome do titular aparece mascarado por segurança.']},
+  cobertura:{tag:'Voz do cliente',t:'Consultar cobertura por CEP',p:['Responde na hora "vocês atendem meu endereço?", para quem quer contratar e para quem vai se mudar.','Quem se muda e não acha a Megalink no novo endereço cancela. Aqui ele já vê que pode levar o plano.'],old:'Simulação: no app real, a consulta usa a base de cobertura da Megalink.'},
+  sobre:{tag:'Contatos',t:'Sobre a Megalink e contatos',p:['Todos os canais oficiais num lugar só: WhatsApp, site e redes sociais, com as 13 cidades atendidas e os dados da empresa.','Evita a pergunta "qual é o número de vocês?" e passa confiança.'],old:'Fonte: site megalinkcorp.com.br. Endereços e CNPJ vêm do cadastro público da empresa (confirmar).'},
+  contratar:{tag:'Vendas',t:'Quero contratar',p:['Quem ainda não é cliente vê os planos de casa, TV e empresas e as 13 cidades atendidas, e fala direto com vendas no WhatsApp.','Os produtos e o slogan vêm do site da Megalink. Os preços não aparecem no site; no app real viriam do sistema.']},
+  celular:{tag:'Só o app faz',t:'Notificações e ícone na tela do celular',p:['<b>Notificação no celular</b> chega na hora e é de graça. Hoje esses avisos só estão previstos por WhatsApp, e-mail e SMS.','As 4 que tiram atendimento:'],li:['<b>Falha no bairro</b>, com previsão: o cliente não liga para perguntar "caiu aí?".','<b>A internet voltou</b>: fecha o assunto sem o cliente precisar testar ou ligar.','<b>Visita técnica agendada</b>, com data e horário.','<b>Fatura chegando</b>, com o PIX a um toque.','<b>Ícone na tela</b>: o cliente abre direto na central, sem procurar link.','Cada notificação abre a tela certa do app.']},
+  home:{tag:'Tela inicial inteligente',t:'A home muda conforme a situação',p:['O cliente abre o app por 3 motivos: pagar, internet com problema, ou resolver algo. A home mostra a resposta antes da pergunta.'],li:['<b>Status da conexão</b> no topo: responde "é comigo ou é com vocês?"','<b>Fatura com botão de PIX</b> direto: 1 toque para pagar.','<b>Atalhos</b> para o que mais gera contato: conexão, Wi-Fi, atendimentos, plano, velocidade e mudança.','<b>Oferta contratável</b> em 1 toque, em vez de "entre em contato".','<b>Busca "O que você precisa?"</b>: só 30% das tentativas de achar algo em apps de operadora dão certo (J.D. Power). A busca leva direto à ação.','<b>Seletor de endereço</b> para quem tem mais de um contrato (casa e comércio).','<b>Funciona pelo 4G</b>: é quando a internet de casa cai que o cliente mais abre o app. Mostra os últimos dados salvos.'],old:'Hoje: cabeçalho vazio, banner que manda ligar, nenhuma informação sobre a conexão.'},
+  fatura:{tag:'Financeiro',t:'Pagar sem atrito',p:['2ª via é o pedido mais comum em provedores. O PIX que o MK já gera aparece aqui com QR Code e copia e cola, e a confirmação chega em segundos.'],li:['<b>Confirmação de pagamento na hora</b>: evita a ligação "já paguei, por que está bloqueado?".','<b>"Já paguei"</b>: verifica o pagamento ou manda o comprovante ao Financeiro por "Preciso de contato".','<b>"Entenda o valor"</b>: multa, juros e cobrança proporcional explicados.','<b>Beneficiário e CNPJ</b> na tela, contra golpe de PIX falso.','Nota fiscal e histórico.','Mudar o vencimento não é feito pelo cliente: ele pede em "Preciso de contato" e o Financeiro decide.']},
+  diag:{tag:'Diferencial',t:'Testar conexão',p:['"Minha internet caiu" é o contato mais caro, porque pode virar visita técnica. Muitos casos se resolvem reiniciando o roteador ou mostrando que o problema é o Wi-Fi da casa.','<b>Como funciona:</b> o status da conexão vem do MK. O reinício é feito pela página local do roteador, com o celular no Wi-Fi de casa, e funciona mesmo quando a internet caiu.'],li:['Falha no bairro → mostra a previsão e não abre nada.','Roteador sem resposta → reiniciar ou tirar da tomada.','Não resolveu → "Preciso de contato", já dizendo que o teste foi feito.']},
+  wifi:{tag:'Autoatendimento',t:'Trocar nome e senha do Wi-Fi em casa',p:['Trocar a senha é um pedido frequente e não precisa de técnico.','<b>Como funciona:</b> com o celular no Wi-Fi de casa, o app entra no roteador pelo endereço local (192.168.1.1) e aplica o novo nome e a nova senha. O servidor confere se o celular está mesmo na rede do contrato.','<b>Lista de aparelhos conectados</b>: o cliente vê quem está usando o Wi-Fi e troca a senha se não reconhecer algum.','<b>Roteador preto (Wi-Fi + telefone):</b> troca automática. <b>Mini ONU X11:</b> não tem Wi-Fi; o app ensina a trocar no roteador do cliente e oferece o Ultra Wi-Fi.','<b>Esqueci a senha:</b> o botão WPS do roteador ou um cabo resolvem sem técnico.'],old:'Use o quadro "Equipamento do cliente", à esquerda, para ver os dois aparelhos e o cliente fora de casa.'},
+  suporte:{tag:'Atendimento',t:'Suporte sem chamado aberto pelo cliente',p:['<b>"Preciso de contato"</b> é a ação principal: o cliente explica o problema e a Megalink retorna. O pedido vira uma tratativa no painel interno.','<b>O cliente não abre chamado nem muda a visita sozinho.</b> "Preciso mudar a data", "O técnico não veio" e "O problema voltou" geram um pedido de contato.','<b>Meus atendimentos</b> mostra o que a equipe abriu no MK: protocolo, status e data da visita.','Quem preferir pode chamar no WhatsApp, escolhendo o setor, com a mensagem já pronta.','Aviso de segurança contra o golpe do falso técnico.'],old:'Hoje: o Fale Conosco só leva a ligar ou chamar no WhatsApp, sem nenhuma orientação antes de falar com atendente.'},
+  novo:{tag:'Atendimento',t:'Abrir chamado por categoria',p:['Categorias fechadas (não texto livre) já direcionam o chamado para a equipe certa e encurtam o tempo de resolução.']},
+  conta:{tag:'Conta e plano',t:'Plano, contrato e upgrade',p:['<b>Upgrade em 1 toque</b> é receita direta, sem custo de venda.','Contrato e termos legíveis e baixáveis.','<b>Cancelamento online</b> com oferta de retenção antes de concluir: o RGC da Anatel prevê cancelamento sem depender de atendente. Esconder o botão é risco regulatório; oferecer uma alternativa retém mais.']},
+  dados:{tag:'Comunicação',t:'Contato e avisos',p:['Aviso de falha, lembrete de vencimento e confirmação de visita só funcionam se o telefone e o e-mail estiverem certos.','O cliente escolhe o que quer receber. Ofertas ficam desligadas por padrão, para ele não desativar todas as notificações.']},
+  upgrade:{tag:'Receita',t:'Upgrade sem ligação',p:['A oferta que hoje diz "entre em contato" vira uma venda concluída em segundos. Cada etapa a mais é cliente perdido.']},
+  cancel:{tag:'Retenção',t:'Cancelar com contraproposta',p:['Antes de confirmar, o app pergunta o motivo e oferece a solução certa: desconto, troca de plano, pausa ou visita técnica. Isso respeita a regra e salva parte dos clientes.']},
+  desbloqueio:{tag:'Financeiro',t:'Desbloqueio de confiança',p:['Cliente bloqueado liga na certa. O desbloqueio na hora, com o prazo explicado e o PIX logo abaixo, resolve sem atendente e já leva ao pagamento.']},
+  aceite:{tag:'Contrato',t:'Aceite de contrato',p:['<b>Resumo em linguagem simples</b> antes do documento completo: o cliente entende preço, fidelidade, atraso e cancelamento. Evita depois a ligação "o que foi que eu assinei?".','<b>"Por que estou vendo isso?"</b> e o quadro <b>"O que muda"</b> (plano e mensalidade de antes e de depois) explicam a alteração. Sem isso, o cliente desconfia e liga.','<b>Registro do aceite</b>: data, hora, versão do contrato, usuário e aparelho ficam guardados com protocolo. Isso é a prova jurídica.','<b>Primeira tela depois do login, e obrigatória</b>: o sistema bloqueia o cliente até o aceite. Por isso o contrato vem antes de tudo, sem "ver depois". Se ele aparecesse escondido no meio do app, o cliente ficaria bloqueado sem entender por quê e ligaria.','<b>Quando aparece</b>: no 1º login e em <b>toda alteração de plano ou contrato</b>, seja pelo app (upgrade), na loja ou no atendimento. O quadro "O que muda" mostra o plano e o valor de antes e de depois.','<b>"Tenho dúvidas"</b> leva direto ao WhatsApp. É a única saída além de aceitar ou sair.'],old:'Hoje: a tela de termos aparece em branco e o cliente aceita sem conseguir ler.'},
+  contrato:{tag:'Contrato',t:'Contrato sempre à mão',p:['O contrato aceito fica no app com data, hora, versão e histórico. O cliente consulta quando quiser, sem pedir ao atendimento.','Resumo simples, documento completo e PDF.']},
+};
+
+const VIA={"aceite": ["g", "Já possível", "O app atual já tem a assinatura de contrato. O registro do aceite (data, hora, versão, aparelho) fica no servidor do sistema."], "dados": ["g", "Já possível", "Telefone e e-mail já ficam no cadastro do cliente. As notificações push são uma configuração do app."], "login": ["g", "Já possível", "Usuário e senha já existem. Digital e rosto são recursos do próprio celular (Android e iPhone)."], "home": ["b", "Já possível + Provável", "Fatura, desbloqueio e contrato já existem. Status online/offline e aviso do bairro são prováveis: confirmar com a TI."], "fatura": ["g", "Já possível", "O PIX já é gerado no sistema MK, que a equipe usa hoje para mandar o código ao cliente. O app mostra o mesmo código (QR e copia e cola). Detalhar o valor depende do MK."], "diag": ["b", "Provável + depende de teste", "O status online/offline vem do MK. Reiniciar o roteador é feito pela página local dele, com o celular no Wi-Fi de casa (funciona mesmo sem internet). Precisa de teste no modelo da Megalink."], "wifi": ["b", "Possível, depende de teste", "O app usa a página local do roteador (não há API oficial). Nome, senha e lista de aparelhos precisam ser testados no modelo e no firmware da Megalink. Se falhar, o app abre a página do roteador com o passo a passo."], "suporte": ["g", "Já possível", "Os atendimentos e a data da visita vêm do MK, só para leitura. O contato abre o WhatsApp com a mensagem pronta (link do WhatsApp), sem integração extra."], "novo": ["g", "Já possível", "Link do WhatsApp com mensagem pronta. Se a Megalink usar uma plataforma de atendimento com filas, o setor escrito na mensagem pode direcionar a conversa."], "conta": ["b", "Já possível / Provável", "Contrato e plano já existem. Cancelamento e upgrade entram como solicitação com protocolo."], "upgrade": ["b", "Provável", "Começa como solicitação aprovada pelo comercial no mesmo dia. Depois pode ficar automático."], "cancel": ["b", "Provável", "Gera solicitação com protocolo para a equipe de retenção."], "desbloqueio": ["g", "Já possível", "O desbloqueio de confiança já existe no app atual."], "contrato": ["g", "Já possível", "Os contratos e o histórico já existem no sistema da Megalink."], "celular": ["g", "Já possível (só no app)", "Notificações (Firebase/Apple) e ícone na tela são recursos padrão de qualquer app. Os gatilhos vêm do sistema: falha cadastrada, fim da falha, técnico em rota, fatura emitida."], "sobre": ["g", "Já possível", "Conteúdo fixo, tirado do site oficial."], "contratar": ["g", "Já possível", "Conteúdo do site oficial + botão para o WhatsApp de vendas."], "pagarcpf": ["g", "Já possível", "Busca as faturas e o PIX no sistema MK pelo CPF. O servidor do app limita tentativas para evitar abuso."], "cobertura": ["b", "Provável", "Depende de a Megalink ter a base de cobertura por CEP ou rua num sistema que o app possa consultar."], "speed": ["g", "Já possível", "O teste roda no próprio celular contra um servidor de teste dentro da rede da Megalink (ex.: LibreSpeed, gratuito)."], "contato": ["g", "Já possível", "O pedido fica no servidor do app e aparece no painel interno. Se a API do MK permitir, também pode ser gravado no MK como ocorrência."]};
+const $ = s => document.querySelector(s);
+const view = $('#view');
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2000)}
+function setWhy(k){const w=WHY[k];if(!w)return;const v=VIA[k];$('#why').innerHTML=`${v?`<div class="vb ${v[0]}"><b>Viabilidade: ${v[1]}</b>${v[2]}</div>`:''}<span class="tag">${w.tag}</span><h3>${w.t}</h3>${(w.p||[]).map(x=>`<p>${x}</p>`).join('')}${w.li?`<ul>${w.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${w.old?`<div class="old">${w.old}</div>`:''}`}
+
+function renderEq(){const el=$('#eqsel');if(!el)return;el.querySelectorAll('button').forEach(b=>{const k=b.dataset.e;b.classList.toggle('on',k==='4g'?!S.atHome:S.equip===k);b.onclick=()=>{if(k==='4g'){S.atHome=!S.atHome}else{S.equip=k;S.atHome=true}S.wstep=0;if(!S.logged||S.pending){S.logged=true;S.pending=false;S.scenario='normal'}S.tab='wifi';S.stack=[];render()}})}
+function renderScen(){renderEq();
+  $('#scen').innerHTML = Object.entries(SCEN).map(([k,v])=>`<button class="${S.scenario===k?'on':''}" data-s="${k}"><span class="dot" style="background:${v.c}"></span>${v.l}</button>`).join('');
+  $('#scen').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.scenario=b.dataset.s;S.pending=['contrato','atualizado'].includes(S.scenario);S.change=S.scenario==='atualizado'?{from:{plan:'500 Mega',price:99.90},to:{plan:'700 Mega',price:119.90},origem:'loja'}:null;if(S.scenario==='atualizado'){S.plan='500 Mega';S.price=99.90}else if(!S.change){S.plan='700 Mega';S.price=119.90}S.later=false;S.logged=!S.pending;S.ctab=0;S.readFull=false;S.tab='home';S.stack=[];render()});
+}
+
+function renderTabs(){
+  const t=$('#tabs');
+  if(!S.logged){t.style.display='none';return}
+  t.style.display='flex';
+  const tabs=[['home','Início',I.home],['fatura','Faturas',I.bill],['suporte','Suporte',I.help],['wifi','Wi-Fi',I.wifi],['conta','Conta',I.user]];
+  t.innerHTML=tabs.map(([k,l,i])=>`<button class="${S.tab===k&&!S.stack.length?'on':''}" data-t="${k}">${i}${l}</button>`).join('');
+  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.stack=[];render()});
+}
+
+function go(k){S.stack.push(k);render()}
+function back(){S.stack.pop();render()}
+function topbar(title){return `<div class="top">${S.stack.length?`<button class="back" onclick="back()">${I.back}</button>`:''}<h1>${title}</h1></div>`}
+
+function render(){
+  renderScen();
+  let k = !S.logged ? (['contratar','pagarcpf','cobertura'].includes(S.stack[S.stack.length-1])?S.stack[S.stack.length-1]:'login') : (S.stack[S.stack.length-1] || S.tab);
+  if(S.logged && S.pending) {k='aceite';S.stack=[];}
+  renderTabs(); if(k==='aceite' && !S.stack.length) $('#tabs').style.display='none';
+  $('#sbar').className = 'status' + ((k==='home')?' light':'');
+  view.innerHTML = (SCREENS[k]||SCREENS.home)();
+  view.scrollTop=0;
+  setWhy(k);
+  if(k==='diag') runDiag();
+  const old=$('#lock'); if(old) old.remove();
+  if(S.lockView){ $('#screen').insertAdjacentHTML('beforeend', lockHTML()); $('#sbar').className='status light lockbar'; setWhy('celular'); }
+}
+
+const amt=()=>S.scenario==='vencida'?123.10:S.price;
+function sheet(html,bind){const bg=document.createElement('div');bg.className='sheet-bg';bg.innerHTML=`<div class="sheet">${html}</div>`;$('#screen').appendChild(bg);const close=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)close()};bind&&bind(bg,close)}
+function pixPaid(){toast('Código PIX copiado');if(S.scenario==='vencida'){setTimeout(()=>{S.scenario='normal';render();toast('Pagamento recebido ✔ Internet liberada')},2600)}}
+function jaPaguei(){sheet(`<h3>Já paguei</h3><p class="sub"><b>PIX:</b> confirmação em segundos.<br><b>Boleto:</b> o banco leva até 3 dias úteis para avisar a Megalink.</p><button class="btn" id="a">Verificar meu pagamento agora</button><button class="btn ghost" id="b">📷 Enviar comprovante ao Financeiro</button><button class="btn ghost" id="c">Liberar internet enquanto isso</button>`,(bg,close)=>{bg.querySelector('#a').onclick=()=>{close();S.scenario='normal';S.stack=[];render();toast('Pagamento localizado ✔ Internet liberada')};bg.querySelector('#b').onclick=()=>{close();contato('Financeiro','Enviar comprovante')};bg.querySelector('#c').onclick=()=>{close();go('desbloqueio')}})}
+const FAQ=[['A internet está lenta só no celular','O plano chega inteiro ao roteador. No celular, a velocidade depende do Wi-Fi: use a rede 5 GHz perto do roteador. Paredes e distância reduzem o sinal.'],['Luz vermelha (LOS) no equipamento','Indica falta de sinal da fibra. Não é configuração: toque em Testar conexão e, se continuar vermelha, abrimos o chamado técnico para você.'],['Quanto tempo o pagamento leva para compensar','PIX: segundos. Boleto: até 3 dias úteis. Se a internet estiver bloqueada, use o desbloqueio de confiança enquanto o boleto compensa.'],['Como funciona o desbloqueio de confiança','Libera a internet por alguns dias enquanto você paga. Depois do prazo, se a fatura continuar em aberto, a conexão volta a ser bloqueada.'],['Por que minha fatura veio com valor diferente','Pode haver multa e juros de atraso, cobrança proporcional (mudança de plano ou de vencimento) ou serviço adicional. Toque em Entenda o valor na fatura.'],['Como mudar de endereço','Abra um chamado em Mudança de endereço. Atendemos 13 cidades: Atibaia, Bom Jesus dos Perdões, Caieiras, Campo Limpo Paulista, Francisco Morato, Franco da Rocha, Itatiba, Itupeva, Jarinu, Jundiaí, Louveira, Nazaré Paulista e Várzea Paulista. Verificamos o novo endereço e agendamos a transferência.']];
+
+const ICI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+const CI={
+ bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ bill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg>',
+ router:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 17h.01M12 13V9M9 7a4 4 0 0 1 6 0"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>'};
+const SPD={'500 Mega':'500 Mega de download e 250 de upload','700 Mega':'700 Mega de download e 350 de upload','1 Giga':'1 Giga de download e 500 Mega de upload','1 Giga + Wi-Fi Mesh':'1 Giga de download e 500 Mega de upload, com Wi-Fi Mesh'};
+function contratoBody(){
+  const pl=S.change?S.change.to.plan:S.plan, pr=S.change?S.change.to.price:S.price;
+  const R=[[CI.bolt,'O que você contratou',`Fibra ${pl} + Ultra Wi-Fi + TV Aberta: ${SPD[pl]||pl}, sem limite de dados.`],
+   [CI.bill,'Quanto custa',`${fmt(pr)} por mês, com vencimento todo dia ${S.vencDay}. Reajuste uma vez por ano pelo IPCA, com aviso antes.`],
+   [CI.cal,'Fidelidade','12 meses, até 10/03/2027. Se cancelar antes, paga multa proporcional. Hoje seria R$ 200,00.'],
+   [CI.warn,'Se atrasar','Multa de 2% e juros de 1% ao mês. Sempre avisamos antes de suspender a internet.'],
+   [CI.router,'Equipamento','O roteador é emprestado (comodato). Se cancelar, ele precisa ser devolvido. A retirada é agendada pelo app.'],
+   [CI.x,'Cancelar','Quando quiser, aqui mesmo no app, sem precisar falar com atendente. Você recebe protocolo e comprovante.']];
+  const tabs=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="seg" style="flex:1;font-size:12px;white-space:nowrap"><button class="${S.ctab===0?'on':''}" onclick="S.ctab=0;render()">Resumo simples</button><button class="${S.ctab===1?'on':''}" onclick="S.ctab=1;S.readFull=true;render()">Documento completo${S.readFull?' ✓':''}</button></div></div>
+   <button class="linkbtn" onclick="toast('PDF do contrato baixado')">↓ Baixar PDF</button>`;
+  const body=S.ctab===0?R.map(r=>`<div class="rc"><span class="i">${r[0]}</span><div><b>${r[1]}</b><p>${r[2]}</p></div></div>`).join('')
+   :`<div class="doc"><b>Contrato de Prestação de Serviço de Comunicação Multimídia (SCM)</b><p class="sub" style="margin-top:4px">Contratada: ${MEGA.razao}, CNPJ ${MEGA.cnpj}, ${MEGA.matriz}.</p>
+     <h5>1. Objeto</h5>Prestação do serviço de acesso à internet por fibra óptica no endereço cadastrado do ASSINANTE.
+     <h5>2. Velocidade e qualidade</h5>Velocidade contratada de ${pl}, com garantia mínima conforme a regulamentação da Anatel. Sem franquia de dados.
+     <h5>3. Preço e pagamento</h5>Mensalidade de ${fmt(pr)}, com vencimento no dia ${S.vencDay}, por PIX, boleto ou cartão. Reajuste anual pelo IPCA.
+     <h5>4. Atraso</h5>Multa de 2% e juros de 1% ao mês. A suspensão é precedida de aviso, nos prazos do regulamento.
+     <h5>5. Fidelidade</h5>12 meses. Multa proporcional aos meses restantes em caso de cancelamento antecipado.
+     <h5>6. Equipamentos</h5>Cedidos em comodato e devolvidos ao fim do contrato.
+     <h5>7. Atendimento</h5>WhatsApp ${MEGA.wpp}, app e ${MEGA.site}. Protocolo em todo atendimento. Prazos de reparo e de visita técnica conforme o anexo.
+     <h5>8. Cancelamento</h5>A qualquer momento, pelo app, site ou telefone, sem necessidade de falar com atendente.
+     <h5>9. Dados pessoais</h5>Tratados conforme a Lei Geral de Proteção de Dados (LGPD).
+     <p class="sub" style="margin-top:10px"><i>(No app real, o texto integral vem do sistema da Megalink.)</i></p></div>`;
+  const chg='';
+  return tabs+body+chg;
+}
+const NOTIS={
+ falha:{t:'Falha no seu bairro',m:'Manutenção na rede do Centro. Previsão de volta: 16:30. Não precisa abrir chamado.',w:'14:02',go:()=>{S.scenario='manut';S.tab='home'}},
+ voltou:{t:'Sua internet voltou ✔',m:'A manutenção no seu bairro terminou. Se algo ainda não funcionar, toque para testar.',w:'16:24',go:()=>{S.scenario='normal';S.tab='home'}},
+ tec:{t:'Visita técnica agendada',m:'Sua visita é hoje, entre 13h e 17h. Toque para ver os detalhes.',w:'13:51',go:()=>{S.tab='suporte'}},
+ fatura:{t:'Sua fatura chegou',m:'Dezembro: R$ 119,90, vence dia 10. Toque para pagar com PIX.',w:'09:00',go:()=>{S.tab='fatura'}}};
+function openNoti(k){const n=NOTIS[k];S.lockView=false;n.go();S.stack=[];if(!S.logged){S.logged=true}render();}
+function lockHTML(){return `<div class="lock" id="lock"><div class="clock">9:41</div><div class="date">segunda-feira, 30 de novembro</div>
+  ${['fatura','tec','falha','voltou'].map(k=>{const n=NOTIS[k];return `<button class="nt" onclick="openNoti('${k}')"><span class="ai">${MINI}</span><div style="flex:1"><b>Megalink · ${n.t}<span>${n.w}</span></b><p>${n.m}</p></div></button>`}).join('')}
+  <div class="dock"><button onclick="toast('Só demonstração')"><span class="ic">📷</span>Câmera</button><button onclick="toast('Só demonstração')"><span class="ic">💬</span>Mensagens</button><button onclick="toast('Só demonstração')"><span class="ic">🏦</span>Banco</button><button onclick="S.lockView=false;render()"><span class="ic ml" style="background:transparent;padding:0;overflow:hidden;border-radius:50%">${MINI.replace("12px","20px")}</span>Megalink</button></div></div>`}
+function showLock(){S.lockView=true;render()}
+function pushDemo(){if(S.lockView){S.lockView=false}if(!S.logged||S.pending){S.scenario='manut';S.pending=false;S.logged=true}else{S.scenario='manut'}S.tab='home';S.stack=[];render();
+  setTimeout(()=>banner('voltou'),900)}
+function banner(k){const n=NOTIS[k];const el=document.createElement('div');el.className='banner';el.innerHTML=`<div class="nt"><span class="ai">${MINI}</span><div style="flex:1"><b>Megalink · ${n.t}<span>agora</span></b><p>${n.m}</p></div></div>`;$('#screen').appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));el.onclick=()=>{el.remove();openNoti(k)};setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400)},5000)}
+function doLogin(){S.logged=true;render();if(!S.pending)onboard()}
+function bioLogin(){sheet(`<div style="text-align:center"><div class="bio scan">☝</div><h3>Toque no sensor ou olhe para a tela</h3><p class="sub">Entrando com digital ou rosto…</p></div>`,(bg,close)=>{setTimeout(()=>{close();S.logged=true;render();toast('Bem-vindo de volta, Wendell')},1100)})}
+function onboard(){if(S.onboarded)return;S.onboarded=true;setTimeout(()=>{
+  sheet(`<div style="text-align:center"><div class="bio">☝</div><h3>Entrar com digital ou rosto?</h3><p class="sub">Na próxima vez você abre a central sem digitar a senha.</p></div><button class="btn" id="y">Ativar</button><button class="btn ghost" id="n">Agora não</button>`,(bg,close)=>{
+   const next=()=>{close();sheet(`<div style="text-align:center"><div class="bio">🔔</div><h3>Receber avisos no celular?</h3><p class="sub">Só o que importa para você:</p></div><div class="list" style="margin-top:6px;font-size:14px"><div class="it">⚠️ Falha no seu bairro</div><div class="it">✅ A internet voltou</div><div class="it">🛠️ Visita técnica agendada</div><div class="it">🧾 Fatura chegando</div></div><button class="btn" id="y2">Permitir notificações</button><button class="btn ghost" id="n2">Agora não</button>`,(b2,c2)=>{b2.querySelector('#y2').onclick=()=>{c2();toast('Notificações ativadas')};b2.querySelector('#n2').onclick=c2})};
+   bg.querySelector('#y').onclick=()=>{S.bio=true;toast('Digital ou rosto ativado');next()};bg.querySelector('#n').onclick=next})},350)}
+function wifiSalvar(){const n=$('#ssid').value.trim(),w=$('#wpass').value;const m=$('#wmsg');
+  if(n.length<2){m.textContent='Digite um nome para a rede.';m.style.color='var(--bad)';return}
+  if(w.length<8){m.textContent='A senha precisa ter pelo menos 8 caracteres.';m.style.color='var(--bad)';return}
+  sheet(`<h3>Confirmar a troca?</h3><p class="sub">Todos os aparelhos da casa vão desconectar e precisarão da nova senha.</p><button class="btn" id="y">Confirmar com digital</button><button class="btn ghost" id="n">Cancelar</button>`,(bg,close)=>{bg.querySelector('#n').onclick=close;bg.querySelector('#y').onclick=()=>{close();S.ssid=n;S.pass=w;S.wstep=1;render();setTimeout(()=>{if(S.wstep===1){S.wstep=2;render()}},2200)}})}
+function runSpeed(){const b=$('#spb');b.disabled=true;b.style.opacity=.5;b.textContent='Testando…';const g=$('#spg'),l=$('#spl');let t=0;
+  const fin={d:S.scenario==='offline'?0:438,u:S.scenario==='offline'?0:212,p:S.scenario==='offline'?0:6};
+  const iv=setInterval(()=>{if(!document.body.contains(g)){clearInterval(iv);return}t++;
+   if(t<=14){l.textContent='Download · Mbps';g.textContent=Math.round(fin.d*(.55+Math.random()*.5))}
+   else if(t<=26){if(t===15)$('#spd').textContent=fin.d;l.textContent='Upload · Mbps';g.textContent=Math.round(fin.u*(.55+Math.random()*.5))}
+   else{clearInterval(iv);$('#spu').textContent=fin.u;$('#spp').textContent=fin.p;g.textContent=fin.d;l.textContent='Mbps de download';b.disabled=false;b.style.opacity=1;b.textContent='Testar de novo';
+    $('#spr').innerHTML=fin.d?`<div class="alert" style="background:var(--ok-bg);color:#0b5e30"><span class="ic">✅</span><div><b>Boa velocidade para este celular</b>Pelo Wi-Fi, celulares costumam chegar a parte do plano. Está dentro do esperado.</div></div>`:`<div class="alert warn"><span class="ic">⚠️</span><div><b>Sem conexão</b>Vamos verificar sua internet.<button class="btn sm" style="background:var(--warn)" onclick="go('diag')">Testar conexão</button></div></div>`}},180)}
+const DEPS={'Suporte técnico':['🛠️','Internet, Wi-Fi, roteador, visita técnica'],'Financeiro':['💳','Fatura, pagamento, comprovante, desbloqueio'],'Atendimento':['💬','Plano, contrato, mudança de endereço, titular e outros']};
+function whats(dep,assunto){const c=CTRS[S.ctr];const msg=`Olá! Sou Wendell, contrato 28954 (${c.nome}).\nSetor: ${dep}${assunto?`\nAssunto: ${assunto}`:''}`;
+  sheet(`<h3>Falar com ${dep}</h3><p class="sub">Vamos abrir o WhatsApp da Megalink ${MEGA.wpp} com esta mensagem pronta. Você não precisa repetir nada.</p>
+  <div style="background:#e7f8ec;border-radius:14px 14px 4px 14px;padding:12px 14px;margin:12px 0 4px auto;max-width:92%;font-size:14px;line-height:1.5;white-space:pre-line;color:#0f1b2d">${msg}</div>
+  <button class="btn okb" id="y">Abrir WhatsApp</button><button class="btn ghost" id="n">Cancelar</button>`,(bg,close)=>{bg.querySelector('#n').onclick=close;bg.querySelector('#y').onclick=()=>{close();toast('Abrindo WhatsApp · '+dep)}})}
+function contato(dep,assunto){S.cctx={dep:dep||'Suporte técnico',assunto:assunto||''};go('contato')}
+function keepDesc(){const t=$('#cdesc');return t?t.value:''}
+function setDep(d){S.cctx={dep:d,assunto:''};render()}
+function setAss(a){const v=keepDesc();S.cctx.assunto=a;render();$('#cdesc').value=a+'. '+v.replace(/^[^.]*\. /,'')}
+function setCanal(x){const v=keepDesc();S.ccanal=x;render();$('#cdesc').value=v}
+function setHora(x){const v=keepDesc();S.chora=x;render();$('#cdesc').value=v}
+function enviarContato(){const d=$('#cdesc').value.trim();const m=$('#cmsg');
+  if(d.length<10){m.textContent='Conte em poucas palavras o que está acontecendo (mínimo de 10 letras).';m.style.color='var(--bad)';return}
+  const id='T'+Math.floor(10000+Math.random()*89999);
+  S.trat.unshift({id,dep:S.cctx.dep,desc:d,canal:S.ccanal,hora:S.chora,tel:$('#ctel').value,status:'Aguardando contato',at:'02/12 · 10:15'});
+  S.stack=[];S.tab='suporte';render();
+  sheet(`<div style="text-align:center"><div style="font-size:44px">✅</div><h3>Pedido enviado</h3><p class="sub">Nº <b>${id}</b>. A equipe de <b>${S.cctx.dep}</b> vai analisar e falar com você por <b>${S.ccanal}</b>, de preferência à <b>${S.chora.toLowerCase()}</b>.</p><p class="sub" style="margin-top:8px">Você recebe uma notificação quando alguém assumir o seu pedido.</p></div><button class="btn" id="ok">Entendi</button>`,(bg,close)=>{bg.querySelector('#ok').onclick=close})}
+function pedirPlano(plan,price){S.change={from:{plan:S.plan,price:S.price},to:{plan,price},origem:'app'};S.pending=true;S.ctab=0;S.readFull=false;S.stack=[];render()}
+function aceitar(){
+  const id='2026113'+Math.floor(100000+Math.random()*899999);
+  const ch=S.change, novo=S.scenario==='contrato'; if(novo)S.install=true;
+  if(ch){S.plan=ch.to.plan;S.price=ch.to.price}
+  S.pending=false;S.change=null;S.readFull=false;S.accepted={v:ch?'3.1':'3.0',at:'30/11/2026 · 14:05'};
+  if(['contrato','atualizado'].includes(S.scenario))S.scenario='normal';
+  S.stack=[];S.tab='home';S.ctab=0;render();onboard();
+  toast(ch&&ch.origem==='app'?'Novo plano aceito ✔ Ativação em até 10 min':novo?'Contrato aceito ✔ Instalação confirmada':'Aceite registrado ✔ Protocolo '+id);
+}
+
+const MEGA={razao:'MEGALINK TELECOMUNICAÇÕES LTDA',cnpj:'10.218.064/0001-17',wpp:'(11) 4606-8989',wppUrl:'https://wa.me/551146068989',site:'megalinkcorp.com.br',insta:'@megalink.online',face:'facebook.com/megalink.online',linkedin:'linkedin.com/company/megalink-online',central:'sac.megalinkcorp.com.br',tv:'tv.megalinkcorp.com.br',
+ cidades:['Atibaia','Bom Jesus dos Perdões','Caieiras','Campo Limpo Paulista','Francisco Morato','Franco da Rocha','Itatiba','Itupeva','Jarinu','Jundiaí','Louveira','Nazaré Paulista','Várzea Paulista'],
+ matriz:'Av. Marginal Rio Jundiaí, 2665, Área Industrial, Várzea Paulista/SP, 13221-800',filial:'Av. Nove de Julho, 3290, Jundiaí/SP'};
+const CTRS=[{nome:'Casa',end:'Rua Isidoro Cantídio do Nascimento, 1430 · Várzea Paulista',plan:'700 Mega',price:119.90},{nome:'Loja',end:'Rua do Retiro, 850 · Jundiaí',plan:'Empresas 600 Mega',price:149.90}];
+function trocaCtr(){sheet(`<h3>Escolha o endereço</h3><p class="sub">Você tem ${CTRS.length} contratos com a Megalink.</p><div class="list" style="margin-top:8px">${CTRS.map((c,i)=>`<button class="it" style="width:100%;text-align:left" data-i="${i}"><span><b>${c.nome}</b> · ${c.plan}<small class="sub" style="display:block">${c.end}</small></span>${i===S.ctr?'✔':''}</button>`).join('')}</div><button class="btn ghost" id="x">Fechar</button>`,(bg,close)=>{bg.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=CTRS[+b.dataset.i];S.ctr=+b.dataset.i;S.plan=c.plan;S.price=c.price;close();render();toast('Mostrando: '+c.nome)});bg.querySelector('#x').onclick=close})}
+const ACOES=[['2ª via / pagar fatura',"S.tab='fatura';S.stack=[];render()"],['Trocar senha do Wi-Fi',"S.tab='wifi';S.stack=[];render()"],['Internet lenta ou caindo',"go('diag')"],['Reiniciar roteador',"go('diag')"],['Quando o técnico vem?',"S.tab='suporte';S.stack=[];render()"],['Desbloquear internet',"go('desbloqueio')"],['Mudar data de vencimento',"contato('Financeiro','Mudar vencimento')"],['Mudança de endereço',"go('cobertura')"],['Teste de velocidade',"go('speed')"],['Aparelhos conectados no Wi-Fi',"S.tab='wifi';S.stack=[];render()"],['Contrato e termos',"go('contrato')"],['Aumentar velocidade',"go('upgrade')"],['Cancelar serviço',"go('cancel')"],['Preciso de contato',"contato('Suporte técnico','')"],['Falar com o suporte técnico',"whats('Suporte técnico','')"],['Falar com o financeiro',"whats('Financeiro','')"],['Falar com um atendente',"whats('Atendimento','')"],['O técnico não veio',"contato('Suporte técnico','O técnico não veio')"],['Nota fiscal',"S.tab='fatura';S.stack=[];render()"]];
+function busca(v){const el=$('#sres');if(!el)return;v=(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(!v){el.hidden=true;return}
+  const r=ACOES.filter(a=>a[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(v)||v.split(' ').some(w=>w.length>2&&a[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(w)));
+  el.hidden=false;el.innerHTML=r.length?`<div class="list">${r.slice(0,5).map(a=>`<div class="it" style="cursor:pointer" onclick="${a[1].replace(/"/g,'&quot;')}"><span>${a[0]}</span>${I.chev}</div>`).join('')}</div>`:`<p class="sub" style="padding:10px 0">Não achou? <b style="color:var(--navy)" onclick="toast('Abrindo WhatsApp (11) 4606-8989')">Fale no WhatsApp</b></p>`}
+function cepCheck(){const v=($('#cep').value||'').replace(/\D/g,'');const n=+v.slice(0,5);const R=[[13200,13219,'Jundiaí'],[13220,13224,'Várzea Paulista'],[13230,13234,'Campo Limpo Paulista'],[13240,13244,'Jarinu'],[13250,13259,'Itatiba'],[13290,13294,'Louveira'],[13295,13299,'Itupeva'],[12940,12954,'Atibaia'],[12955,12959,'Bom Jesus dos Perdões'],[12960,12964,'Nazaré Paulista'],[7700,7749,'Caieiras'],[7800,7899,'Franco da Rocha'],[7900,7999,'Francisco Morato']];
+  const out=$('#cepres');if(v.length<8){out.innerHTML='<p class="sub">Digite os 8 números do CEP.</p>';return}
+  const c=R.find(r=>n>=r[0]&&n<=r[1]);
+  out.innerHTML=c?`<div class="alert" style="background:var(--ok-bg);color:#0b5e30"><span class="ic">✅</span><div><b>A Megalink atende ${c[2]}!</b>Fibra disponível na sua região.<button class="btn sm okb" onclick="toast('Abrindo WhatsApp (11) 4606-8989')">${S.logged?'Agendar a mudança':'Quero contratar'}</button></div></div>`
+   :`<div class="alert warn"><span class="ic">📍</span><div><b>Ainda não chegamos aí</b>Deixe seu contato e avisamos quando a fibra chegar.<button class="btn sm" onclick="toast('Contato registrado')">Me avise</button></div></div>`}
+function recuperar(){sheet(`<h3>Recuperar senha</h3><p class="sub">Informe seu CPF ou CNPJ. Enviamos uma nova senha pelo canal que você escolher.</p><div class="field"><label>CPF ou CNPJ</label><input id="rcpf" inputmode="numeric" value="123.456.789-09"></div><div class="slots"><button data-c="WhatsApp">💬 WhatsApp<small>(11) 9•••• -4321</small></button><button data-c="SMS">📱 SMS<small>(11) 9•••• -4321</small></button><button data-c="e-mail">✉️ E-mail<small>we•••@exemplo.com</small></button></div><p class="sub" style="margin-top:10px">Não recebeu em 2 minutos? Toque de novo ou fale no WhatsApp ${MEGA.wpp}.</p><button class="btn ghost" id="x">Fechar</button>`,(bg,close)=>{bg.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{close();toast('Nova senha enviada por '+b.dataset.c)});bg.querySelector('#x').onclick=close})}
+function avaliar(){if(S.rated)return;S.rated=true;sheet(`<div style="text-align:center"><h3>Como foi o atendimento?</h3><p class="sub">Leva 2 segundos. Só perguntamos depois de resolver.</p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-n="${n}">★</button>`).join('')}</div></div><button class="btn ghost" id="x">Agora não</button>`,(bg,close)=>{bg.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;bg.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n<=n));setTimeout(()=>{close();toast(n>=4?'Obrigado! 💙':'Obrigado. Vamos melhorar.')},500)});bg.querySelector('#x').onclick=close})}
+function painel(){const el=document.createElement('div');el.className='pnl';el.id='pnl';el.innerHTML=`<div class="pnlbox">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:12px">${LOGO(30)}<h2>Painel interno do app</h2></div><button class="btn ghost" style="width:auto;margin:0;padding:10px 18px" onclick="$('#pnl').remove()">Fechar painel</button></div>
+ <p class="sub">Usado pela equipe da Megalink (NOC, atendimento e financeiro). Números de exemplo.</p>
+ <div class="pg">
+  <div class="kpi"><span>Clientes usando o app (mês)</span><b>6.420</b><span>62% da base</span></div>
+  <div class="kpi"><span>Faturas pagas pelo app</span><b>48%</b><span>+9 pontos no mês</span></div>
+  <div class="kpi"><span>Contatos evitados no mês</span><b>3.180</b><span>2ª via, desbloqueio, técnico, falha</span></div>
+  <div class="kpi"><span>Nota do atendimento</span><b>4,7 ★</b><span>1.204 avaliações</span></div>
+ </div>
+ <div class="pg">
+  <div class="pcard"><h3>⚠️ Publicar aviso de falha</h3>
+   <select id="pb"><option>Várzea Paulista – Centro</option><option>Jundiaí – Vila Arens</option><option>Jundiaí – Eloy Chaves</option><option>Louveira – Centro</option></select>
+   <input id="pp" value="Previsão de volta: hoje, 16:30">
+   <button class="btn" style="margin-top:4px" onclick="pubFalha()">Publicar e notificar clientes</button>
+   <button class="btn ghost" onclick="fimFalha()">Encerrar falha · avisar "internet voltou"</button></div>
+  <div class="pcard"><h3>🔔 Notificação para clientes</h3>
+   <select><option>Todos os clientes</option><option>Fatura vence em 3 dias</option><option>Bairro: Vila Arens</option><option>Plano 700 Mega</option></select>
+   <textarea rows="3">Sua fatura de dezembro já está disponível. Pague com PIX pelo app.</textarea>
+   <button class="btn" onclick="toast('Notificação agendada')">Enviar</button></div>
+  <div class="pcard"><h3>📄 Aceites de contrato</h3><table class="ptable"><tr><th>Cliente</th><th>Versão</th><th>Status</th></tr><tr><td>Wendell · 28954</td><td>3.0</td><td>${S.pending?'Pendente':'Aceito 30/11 14:05'}</td></tr><tr><td>Maria S. · 30112</td><td>3.1</td><td>Aceito 29/11 09:12</td></tr><tr><td>João P. · 27740</td><td>3.1</td><td>Pendente (plano alterado)</td></tr></table></div>
+  <div class="pcard" style="grid-column:1/-1"><h3>📝 Pedidos de contato (tratativas)</h3><table class="ptable"><tr><th>Nº</th><th>Cliente</th><th>Setor</th><th>O que o cliente escreveu</th><th>Retorno</th><th>Status</th></tr>
+   ${S.trat.map(t=>`<tr><td>${t.id}</td><td>Wendell · 28954</td><td>${t.dep}</td><td>${t.desc}</td><td>${t.canal} · ${t.hora}</td><td><b>Novo</b></td></tr>`).join('')}
+   <tr><td>T48213</td><td>Maria S. · 30112</td><td>Financeiro</td><td>Paguei ontem e a fatura ainda aparece em aberto</td><td>WhatsApp · Manhã</td><td>Em contato · Ana</td></tr>
+   <tr><td>T48190</td><td>João P. · 27740</td><td>Suporte técnico</td><td>Internet cai toda noite por volta das 20h</td><td>Ligação · Noite</td><td>Resolvido</td></tr></table>
+   <p class="sub" style="margin-top:8px">A equipe assume o pedido, fala com o cliente e decide se abre um chamado no MK.</p></div>
+  <div class="pcard"><h3>📊 O que os clientes mais fazem no app</h3><table class="ptable"><tr><td>Pagar com PIX</td><td>41%</td></tr><tr><td>Ver status / falha no bairro</td><td>17%</td></tr><tr><td>Trocar senha do Wi-Fi</td><td>12%</td></tr><tr><td>Ver chamados e visitas</td><td>9%</td></tr><tr><td>Desbloqueio</td><td>8%</td></tr></table></div>
+ </div></div>`;document.body.appendChild(el);el.onclick=e=>{if(e.target===el)el.remove()}}
+function pubFalha(){const b=$('#pb').value;$('#pnl').remove();S.scenario='manut';S.logged=true;S.pending=false;S.tab='home';S.stack=[];S.lockView=false;render();setTimeout(()=>banner('falha'),600);toast('Aviso publicado: '+b)}
+function fimFalha(){$('#pnl').remove();S.lockView=false;S.logged=true;S.pending=false;S.tab='home';S.stack=[];render();setTimeout(()=>banner('voltou'),500)}
+
+const LN='data:image/png;base64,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';
+const LW='data:image/png;base64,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';
+const LI='data:image/png;base64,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';
+const LOGO=(sz,white)=>`<img src="${white?LW:LN}" alt="megalink" style="height:${Math.round(sz*.95)}px;width:auto;display:inline-block;vertical-align:middle">`;
+const MINI=`<img src="${LI}" alt="Megalink" style="width:100%;height:100%;display:block">`;
+
+const fmt = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+function qr(){
+  let s='',n=25,c=7.6;let seed=7;
+  const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const f=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);
+    if(f)continue; if(r()>.5)s+=`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}"/>`}
+  const fp=(x,y)=>`<rect x="${x}" y="${y}" width="${7*c}" height="${7*c}" fill="none" stroke="#0f1b2d" stroke-width="${c}" transform="translate(${c/2} ${c/2}) scale(.857)"/><rect x="${x+2*c}" y="${y+2*c}" width="${3*c}" height="${3*c}"/>`;
+  return `<svg class="qr" viewBox="0 0 190 190" fill="#0f1b2d">${s}${fp(0,0)}${fp(18*c,0)}${fp(0,18*c)}</svg>`;
+}
+
+const SCREENS = {
+login(){return `<div class="lg">
+  <div class="lg-top">
+    <svg class="lg-fibra" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-10 230 C 90 150, 180 260, 400 120" /><path d="M-10 260 C 120 190, 220 280, 400 170" /><path d="M-10 200 C 110 120, 230 220, 400 70" />
+      <circle cx="300" cy="148" r="3"/><circle cx="120" cy="214" r="2.5"/><circle cx="350" cy="96" r="2"/>
+    </svg>
+    <div class="lg-brand">${LOGO(50,true)}<p>Internet fibra óptica e TV<br>em Jundiaí e região</p></div>
+  </div>
+  <div class="lg-card">
+    <h2>Acessar minha conta</h2>
+    <label class="lf"><span class="lf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><input id="user" autocomplete="username" placeholder="Usuário" value="wendell.megalink"></label>
+    <label class="lf"><span class="lf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="pw" type="password" placeholder="Senha" value="megalink123"><button type="button" class="lf-eye" onclick="const f=$('#pw');f.type=f.type==='password'?'text':'password'" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+    <div class="lg-row"><label><input type="checkbox" checked> Manter conectado</label><button class="lg-link" onclick="recuperar()">Esqueci a senha</button></div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn" style="margin:0;flex:1;box-shadow:0 6px 16px rgba(30,54,97,.35)" onclick="doLogin()">Entrar</button>
+      ${S.bio?`<button class="lg-bio" onclick="bioLogin()" aria-label="Entrar com digital ou rosto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 11v4M8.5 8.5a5 5 0 0 1 8 4v1a14 14 0 0 1-1 5M6 12a6 6 0 0 1 .5-2.5M7.5 16.5a13 13 0 0 0 .5-4.5 4 4 0 0 1 8 0M12 3a9 9 0 0 1 9 9"/></svg></button>`:''}
+    </div>
+    <div class="lg-tiles">
+      <button onclick="go('pagarcpf')"><span>🧾</span><b>Pagar fatura</b><small>Sem precisar entrar</small></button>
+      <button onclick="go('contratar')"><span>⚡</span><b>Quero contratar</b><small>Planos e cobertura</small></button>
+    </div>
+  </div>
+  <p class="lg-foot">Não recebeu seu usuário? <b onclick="toast('Abrindo WhatsApp ${MEGA.wpp}')">Fale com a Megalink</b><br><span>💬 WhatsApp ${MEGA.wpp}</span></p>
+</div>`},
+
+home(){
+  const sc=S.scenario;
+  const chip = sc==='offline'?`<span class="chip bad"><span class="pulse"></span>Sem conexão desde 14:32</span>`
+    : sc==='vencida'?`<span class="chip bad"><span class="pulse"></span>Conexão bloqueada</span>`
+    : sc==='manut'?`<span class="chip warn"><span class="pulse"></span>Instabilidade na região</span>`
+    : `<span class="chip ok"><span class="pulse"></span>Online</span>`;
+  let alert='';
+  if(sc==='vencida') alert=`<div class="alert bad"><span class="ic">⛔</span><div><b>Conexão bloqueada por fatura em atraso</b>Libere agora por 3 dias e pague com PIX — o desbloqueio é imediato.<button class="btn danger sm" onclick="go('desbloqueio')">Desbloquear agora</button></div></div>`;
+  if(sc==='offline') alert=`<div class="alert warn"><span class="ic">⚠️</span><div><b>Seu equipamento está offline</b>Vamos descobrir o problema em 30 segundos, sem precisar ligar.<button class="btn sm" style="background:var(--warn)" onclick="go('diag')">Diagnosticar agora</button></div></div>`;
+  if(sc==='manut') alert=`<div class="alert info"><span class="ic">🛠️</span><div><b>Manutenção na rede do seu bairro</b>Equipe já está no local (Várzea Paulista – Centro). Previsão de normalização: <strong>hoje, 16:30</strong>. Você não precisa abrir chamado.<div class="row2" style="margin-top:8px"><button class="btn sm" style="background:var(--sky)" onclick="toast('Avisaremos por notificação quando normalizar')">Avise-me quando voltar</button></div></div></div>`;
+
+  const venc = sc==='vencida';
+  const bill = sc==='contrato'
+    ? `<div class="card"><h4>Sua instalação</h4><div style="font-weight:700;font-size:16px">Agendada · 02/12, 8h–12h</div><p class="sub">Técnico confirmado. Você recebe aviso quando ele estiver a caminho.</p></div>`
+    : `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Fatura de ${venc?'novembro':'dezembro'}</h4><span class="pill ${venc?'bad':'warn'}">${venc?'Vencida há 18 dias':'Em aberto'}</span></div>
+      <div class="big" style="margin-top:6px">${fmt(amt())}</div><p class="sub">Vencimento ${venc?'12/11':S.vencDay+'/12'} · atualizado há 2 min</p>
+      <button class="btn ${venc?'danger':''}" onclick="S.tab='fatura';S.stack=[];render()">Pagar com PIX</button></div>`;
+
+  return `<div class="hero"><div class="row"><div style="display:flex;gap:14px;align-items:center"><span class="avatar">W</span><div class="name">Olá, WENDELL</div></div>${chip}</div>
+    <div class="plan">Plano ${S.plan} + Ultra Wi-Fi</div>
+    <button class="ctrsel" onclick="trocaCtr()">📍 ${CTRS[S.ctr].nome} · ${CTRS[S.ctr].end.split(',')[0]} ▾</button></div>
+  <div class="content">
+    <div class="search"><span>🔎</span><input id="q" placeholder="O que você precisa? Ex.: 2ª via, senha do Wi-Fi" oninput="busca(this.value)"></div><div class="sres" id="sres" hidden></div>
+    ${S.install?`<div class="card"><div style="display:flex;justify-content:space-between"><h4>Sua instalação</h4><span class="pill info">Agendada</span></div><div class="tl" style="margin-top:10px"><div class="e done"><b>Contrato aceito</b><span>30/11 · 14:05</span></div><div class="e now"><b>Instalação agendada</b><span>Ter, 02/12 · 8h–12h</span></div><div class="e"><b>Internet ativa</b><span>—</span></div></div><div class="row2"><button class="btn ghost sm" onclick="contato('Suporte técnico','Visita técnica')">Preciso mudar a data</button><button class="btn ghost sm" onclick="S.install=false;render();toast('Instalação concluída ✔ Bem-vindo!')">Simular: instalado</button></div></div>`:''}
+    ${(sc==='offline'||sc==='manut')?`<p class="thin">📶 Sem internet em casa? O app funciona pelo 4G e gasta poucos dados.</p>`:''}
+    ${alert}${bill}
+    <div class="grid">
+      <button class="qa" onclick="go('diag')"><span class="i">${I.pulse}</span><b>Testar conexão</b><span>Diagnóstico + reinício</span></button>
+      <button class="qa" onclick="S.tab='wifi';S.stack=[];render()"><span class="i">${I.wifi}</span><b>Meu Wi-Fi</b><span>Nome e senha</span></button>
+      <button class="qa" onclick="S.tab='suporte';S.stack=[];render()"><span class="i">${I.tool}</span><b>Atendimentos</b><span>${S.tickets.filter(t=>t.open).length} em andamento</span></button>
+      <button class="qa" onclick="S.tab='conta';S.stack=[];render()"><span class="i">${I.rocket}</span><b>Meu plano</b><span>Upgrade e contrato</span></button>
+      <button class="qa" onclick="go('speed')"><span class="i" style="font-size:18px">🚀</span><b>Velocidade</b><span>Testar agora</span></button>
+      <button class="qa" onclick="go('cobertura')"><span class="i" style="font-size:18px">🏠</span><b>Vou me mudar</b><span>Consultar novo endereço</span></button>
+    </div>
+    ${sc==='normal'&&S.plan==='700 Mega'?`<div class="offer"><div class="in"><b>Você tem 1 oferta liberada</b><p>Suba para <b style="display:inline;font-size:inherit">1 Giga</b> por + R$ 20/mês. Ativa na hora, sem visita técnica.</p><button class="btn" onclick="go('upgrade')">Quero 1 Giga</button></div><div class="foot">${LOGO(19,true)}<span>Fibra</span></div></div>`:''}
+  </div>`;
+},
+
+fatura(){
+  const venc=S.scenario==='vencida';
+  return `${topbar('Faturas')}<div class="pad">
+    <div class="card"><div style="display:flex;justify-content:space-between"><h4>${venc?'Novembro · vencida':'Dezembro · em aberto'}</h4><span class="pill ${venc?'bad':'warn'}">${venc?'Atrasada':'Vence 10/12'}</span></div>
+      <div class="big">${fmt(amt())}</div>
+      <details class="det"><summary>Entenda o valor</summary><div class="list">
+        <div class="it"><span>Plano ${S.plan}</span><span>${fmt(S.price-10)}</span></div>
+        <div class="it"><span>Ultra Wi-Fi</span><span>R$ 10,00</span></div>
+        ${venc?'<div class="it"><span>Multa por atraso (2%)</span><span>R$ 2,40</span></div><div class="it"><span>Juros (1% ao mês, 18 dias)</span><span>R$ 0,80</span></div>':''}
+        <div class="it"><b>Total</b><b>${fmt(amt())}</b></div></div></details>
+      <div class="seg" style="margin-top:14px" id="pseg"><button class="on" onclick="paySeg(0)">PIX</button><button onclick="paySeg(1)">Boleto</button><button onclick="paySeg(2)">Cartão</button></div>
+      <div id="pbody">${payBody(0)}</div>
+      <button class="btn ghost sm" onclick="jaPaguei()">Já paguei</button>
+    </div>
+    <div class="card"><h4>Histórico</h4><div class="list">
+      ${[['Outubro','119,90','Pago 08/10'],['Setembro','119,90','Pago 09/09'],['Agosto','119,90','Pago 10/08']].map(r=>`<div class="it"><div><b>${r[0]}</b><div class="sub">R$ ${r[1]} · ${r[2]}</div></div><button class="pill info" onclick="toast('Nota fiscal baixada (PDF)')">Nota fiscal ↓</button></div>`).join('')}
+    </div></div></div>`;
+},
+
+diag(){return `${topbar('Testar conexão')}<div class="pad"><div class="card">
+  <p class="sub">Estamos verificando sua conexão do poste até o seu roteador.</p>
+  <div id="steps" style="margin-top:6px"></div><div id="dres"></div></div>
+  <div class="card" id="speedc" style="display:none"><h4>Quer medir a velocidade?</h4><button class="btn ghost" onclick="go('speed')">Fazer teste de velocidade</button></div>
+  </div>`},
+
+wifi(){
+  if(S.equip==='x11') return `${topbar('Meu Wi-Fi')}<div class="pad">
+   <div class="card"><h4>Seu equipamento</h4><div style="display:flex;gap:12px;align-items:center"><span style="font-size:32px">⬜</span><div><b>Mini ONU X11</b><p class="sub">Leva a fibra até a sua casa por cabo. Ela não tem Wi-Fi.</p></div></div></div>
+   <div class="alert info"><span class="ic">📶</span><div><b>Seu Wi-Fi vem do seu roteador</b>Para trocar o nome ou a senha, use o app ou a página do fabricante do seu roteador.</div></div>
+   <div class="card"><h4>Como trocar a senha no seu roteador</h4>
+    <details class="det"><summary>1. Abra a página do roteador</summary><p>Com o celular no Wi-Fi de casa, abra o navegador e digite o endereço que está na etiqueta embaixo do roteador (normalmente 192.168.0.1).</p></details>
+    <details class="det"><summary>2. Entre com o usuário e a senha da etiqueta</summary><p>Se não tiver na etiqueta, procure o modelo do roteador na internet.</p></details>
+    <details class="det"><summary>3. Procure "Wireless" ou "Wi-Fi"</summary><p>Troque o nome (SSID) e a senha (mínimo de 8 caracteres) e salve. Seus aparelhos vão precisar conectar de novo.</p></details>
+    <button class="btn ghost" onclick="toast('Abrindo WhatsApp ${MEGA.wpp}')">Prefiro ajuda no WhatsApp</button></div>
+   <div class="offer"><div class="in"><b>Wi-Fi da Megalink</b><p>Com o roteador Ultra Wi-Fi da Megalink, você troca o nome e a senha direto por este app.</p><button class="btn" onclick="toast('Abrindo WhatsApp ${MEGA.wpp}')">Quero o Ultra Wi-Fi</button></div><div class="foot">${LOGO(19,true)}<span>Fibra</span></div></div>
+  </div>`;
+  const home=S.atHome;
+  const st=S.wstep;
+  let body='';
+  if(!home) body=`<div class="alert warn"><span class="ic">🏠</span><div><b>Conecte-se ao Wi-Fi de casa</b>Por segurança, a troca de nome e senha só pode ser feita com o celular conectado à rede da sua casa.<button class="btn sm" style="background:var(--warn)" onclick="S.atHome=true;render()">Já conectei, verificar de novo</button></div></div>`;
+  else if(st===0) body=`<div class="safe" style="margin-top:0"><span>✅</span><div><b>Você está no Wi-Fi da sua casa</b><br>Roteador encontrado: Megalink · Wi-Fi + telefone</div></div>
+   <div class="card"><h4>Sua rede Wi-Fi</h4>
+    <div class="field"><label>Nome da rede</label><input id="ssid" value="${S.ssid}" maxlength="32"></div>
+    <div class="field"><label>Nova senha</label><input id="wpass" value="${S.pass}" maxlength="63"></div>
+    <p class="sub" id="wmsg">Mínimo de 8 caracteres. Use letras e números.</p>
+    <button class="btn" onclick="wifiSalvar()">Salvar alterações</button>
+    <p class="thin" style="margin-top:8px">Senha alterada pela última vez em 10/03/2026</p></div>`;
+  else if(st===1) body=`<div class="card" style="text-align:center;padding:28px"><div class="bio scan">📶</div><h3 style="color:var(--navy)">Aplicando no seu roteador…</h3><p class="sub">Leva até 1 minuto. Seu celular vai desconectar do Wi-Fi por um instante.</p></div>`;
+  else body=`<div class="card" style="text-align:center;padding:24px"><div style="font-size:44px">✅</div><h3 style="color:var(--navy)">Pronto! Rede alterada</h3><p class="sub" style="margin-top:6px">Conecte seus aparelhos à rede <b>${S.ssid}</b> com a nova senha.</p>
+     <button class="btn" onclick="S.wstep=0;render();toast('Conectado à rede ${S.ssid}')">📶 Conectar este celular à nova rede</button>
+     <button class="btn ghost" onclick="toast('Senha copiada')">Copiar a nova senha</button></div>`;
+  return `${topbar('Meu Wi-Fi')}<div class="pad">${body}
+   ${home&&st===0?`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Aparelhos conectados (${S.devices.length})</h4><span class="sub">agora</span></div>
+    ${S.devices.map(d=>`<div class="dev"><span class="ic">${d.e}</span><div class="t">${d.n}<small>${d.t}</small></div></div>`).join('')}
+    <p class="thin" style="margin-top:8px">Não reconhece algum aparelho? Troque a senha acima.</p></div>
+   <button class="btn ghost" onclick="go('speed')">🚀 Testar a velocidade</button>`:''}
+   <div class="card"><h4>Esqueci a senha do Wi-Fi</h4>
+    <details class="det"><summary>Conectar pelo botão WPS do roteador</summary><p>Aperte o botão <b>WPS</b> do roteador e, em até 2 minutos, escolha a rede no celular. Ele conecta sem pedir senha. Depois, troque a senha aqui no app.</p></details>
+    <details class="det"><summary>Conectar com cabo de rede</summary><p>Ligue um computador numa porta LAN do roteador com um cabo. Abra este app ou o site da central e troque a senha.</p></details>
+    <button class="btn ghost" onclick="toast('Abrindo WhatsApp ${MEGA.wpp}')">Ainda preciso de ajuda</button></div>
+   <button class="btn ghost" onclick="go('diag')">Reiniciar meu roteador</button>
+  </div>`},
+suporte(){return `${topbar('Suporte')}<div class="pad">
+  ${S.scenario==='manut'?`<div class="alert info"><span class="ic">🛠️</span><div><b>Falha conhecida no seu bairro</b>Previsão 16:30. Não é preciso abrir chamado.</div></div>`:''}
+  ${S.trat.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h4>Pedido de contato · ${t.dep}</h4><span class="pill warn">${t.status}</span></div><p class="sub">Nº <b>${t.id}</b> · ${t.at}</p><p style="font-size:14px;margin-top:6px;color:#33435a">"${t.desc}"</p><p class="sub" style="margin-top:6px">Retorno por ${t.canal} · ${t.hora.toLowerCase()}</p></div>`).join('')}
+  <h4 style="font-size:13px;color:var(--muted);margin:2px 4px -4px">Meus atendimentos</h4>
+  ${S.tickets.map((t,i)=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h4>${t.cat}</h4><span class="pill ${t.open?'info':'ok'}">${t.open?'Em andamento':'Resolvido'}</span></div>
+   <p class="sub">Protocolo <b>${t.id}</b> <button class="pill info" onclick="toast('Protocolo copiado')">copiar</button></p>
+   ${t.open?`<div class="list" style="margin-top:6px">
+    <div class="it"><span>Status</span><b>Visita agendada</b></div>
+    <div class="it"><span>Data da visita</span><b>${t.slot||'A definir'}</b></div>
+    <div class="it"><span>Aberto em</span><span>30/11 · 09:12</span></div></div>
+   <p class="sub" style="margin-top:6px">🔒 Nossos técnicos usam uniforme e crachá da Megalink. Na dúvida, confirme no WhatsApp ${MEGA.wpp} antes de abrir a porta.</p>
+   <div class="row2"><button class="btn ghost sm" onclick="contato('Suporte técnico','Visita técnica')">Preciso mudar a data</button><button class="btn ghost sm" onclick="contato('Suporte técnico','O técnico não veio')">O técnico não veio</button></div>`
+   : (t.asked?`<div class="alert info" style="margin-top:10px"><div><b>Seu problema foi resolvido?</b><div class="row2" style="margin-top:8px"><button class="btn okb sm" onclick="S.tickets[${i}].asked=false;render();avaliar()">Sim</button><button class="btn ghost sm" onclick="contato('Suporte técnico','')">Não, preciso de contato</button></div></div></div>`:'<p class="sub">Encerrado em 08/11.</p>')}
+   </div>`).join('')}
+  <button class="btn" onclick="contato('Suporte técnico','')">📝 Preciso de contato</button>
+  <button class="btn ghost" onclick="go('novo')">💬 Prefiro chamar no WhatsApp</button>
+  <div class="card"><h4>Dúvidas frequentes</h4>${FAQ.map(f=>`<details class="det"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+  <div class="card"><h4>Falar no WhatsApp ${MEGA.wpp}</h4>
+   <div class="list">
+    ${Object.entries(DEPS).map(([d,v])=>`<div class="it" style="cursor:pointer" onclick="whats('${d}','')"><span>${v[0]} ${d}<small class="sub" style="display:block">${v[1]}</small></span>${I.chev}</div>`).join('')}
+    <div class="it"><span>🗂️ Histórico de atendimentos</span>${I.chev}</div>
+   </div></div>
+  <div class="card"><h4>Não resolvemos?</h4><p class="sub" style="line-height:1.5">Fale com a ouvidoria pelo WhatsApp ${MEGA.wpp} informando seu protocolo. Se ainda assim não resolver, a Anatel atende no <b>1331</b> ou em consumidor.anatel.gov.br.</p></div>
+  <div class="card"><h4>Megalink nas redes</h4><div class="list">
+    <div class="it"><span>📷 Instagram ${MEGA.insta}</span>${I.chev}</div>
+    <div class="it"><span>👍 ${MEGA.face}</span>${I.chev}</div>
+    <div class="it"><span>🌐 ${MEGA.site}</span>${I.chev}</div>
+  </div></div></div>`},
+
+contato(){const c=S.cctx;
+  const sub={'Suporte técnico':['Internet lenta ou caindo','Sem internet','Wi-Fi','Visita técnica','O técnico não veio'],'Financeiro':['Dúvida na fatura','Enviar comprovante','Desbloqueio','Mudar vencimento'],'Atendimento':['Mudar de plano','Mudança de endereço','Trocar o titular','Outro assunto']};
+  const opt=(arr,cur,fn)=>`<div class="seg">${arr.map(x=>`<button class="${x===cur?'on':''}" onclick="${fn}('${x}')">${x}</button>`).join('')}</div>`;
+  return `${topbar('Preciso de contato')}<div class="pad">
+  <div class="card"><p style="font-size:14px;line-height:1.5;color:#33435a">Conte o que está acontecendo. <b>Nossa equipe analisa e entra em contato com você.</b></p></div>
+  <div class="card"><h4>Sobre o quê?</h4>${opt(Object.keys(DEPS),c.dep,'setDep')}
+   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${sub[c.dep].map(a=>`<button class="pill ${a===c.assunto?'ok':'info'}" style="padding:7px 11px;font-size:12px" onclick="setAss('${a}')">${a}</button>`).join('')}</div>
+   <div class="field"><label>Explique o problema</label><textarea id="cdesc" rows="4" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;resize:vertical" placeholder="Ex.: a internet cai toda noite por volta das 20h">${c.assunto?c.assunto+'. ':''}</textarea></div>
+   <button class="btn ghost sm" onclick="toast('Foto anexada')">📷 Anexar foto (opcional)</button>
+   <p class="sub" id="cmsg" style="margin-top:6px"></p></div>
+  <div class="card"><h4>Como prefere que a gente fale com você?</h4>${opt(['WhatsApp','Ligação'],S.ccanal,'setCanal')}
+   <div class="field"><label>Telefone</label><input id="ctel" value="${S.phone}"></div>
+   <h4 style="margin-top:12px">Melhor horário</h4>${opt(['Manhã','Tarde','Noite'],S.chora,'setHora')}</div>
+  <button class="btn" onclick="enviarContato()">Enviar pedido de contato</button>
+  <p class="thin" style="margin-top:6px">Urgente e sem internet? Use o "Testar conexão" antes: muitas vezes resolve na hora.</p>
+ </div>`},
+
+novo(){
+  const sub={'Suporte técnico':['Internet lenta ou caindo','Sem internet','Wi-Fi','Visita técnica','O técnico não veio'],'Financeiro':['Dúvida na fatura','Enviar comprovante','Desbloqueio','Mudar vencimento'],'Atendimento':['Mudar de plano','Mudança de endereço','Trocar o titular','Outro assunto']};
+  return `${topbar('Falar com a Megalink')}<div class="pad"><p class="sub">Com quem você quer falar? Você será atendido no WhatsApp, pelo setor certo.</p>
+  ${Object.entries(DEPS).map(([d,v])=>`<div class="card"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:26px">${v[0]}</span><div style="flex:1"><b style="font-size:16px">${d}</b><p class="sub">${v[1]}</p></div></div>
+   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${sub[d].map(a=>`<button class="pill info" style="padding:7px 11px;font-size:12px" onclick="whats('${d}','${a}')">${a}</button>`).join('')}</div>
+   <button class="btn sm" style="margin-top:10px" onclick="whats('${d}','')">💬 Falar com ${d.toLowerCase()}</button></div>`).join('')}
+  <div class="alert info"><span class="ic">💡</span><div><b>Sem internet?</b>Antes de chamar o suporte, teste sua conexão. Muitas vezes resolve na hora.<button class="btn sm" onclick="go('diag')">Testar conexão</button></div></div>
+  </div>`},
+
+conta(){return `${topbar('Minha conta')}<div class="pad">
+  <div class="card"><h4>Seu plano</h4><div style="font-size:20px;font-weight:800">${S.plan} + Ultra Wi-Fi + TV Aberta</div><p class="sub">Contrato nº 28954 · Fidelidade até 03/2027</p>
+   <button class="btn" onclick="go('upgrade')">Ver planos mais rápidos</button></div>
+  <div class="card"><h4>Uso da internet (últimos 6 meses)</h4><div class="bars">${[40,55,48,62,70,82].map((h,i)=>`<div class="${i===5?'cur':''}" style="height:${h}%"></div>`).join('')}</div><p class="sub" style="margin-top:6px">Novembro: 812 GB · sem limite de franquia</p></div>
+  <div class="card"><div class="list">
+   <div class="it" onclick="go('contrato')" style="cursor:pointer"><span>📄 Contrato e termos de uso</span>${I.chev}</div>
+   <div class="it" onclick="go('dados')" style="cursor:pointer"><span>📱 Notificações, digital e contato</span>${I.chev}</div>
+   <div class="it" onclick="go('sobre')" style="cursor:pointer"><span>ℹ️ Sobre a Megalink e contatos</span>${I.chev}</div>
+   <div class="it"><span>🔠 Letras maiores<small class="sub" style="display:block">Para ler com mais facilidade</small></span><button class="toggle ${S.bigtxt?'on':''}" onclick="S.bigtxt=!S.bigtxt;$('#screen').classList.toggle('bigtxt',S.bigtxt);this.classList.toggle('on')"></button></div>
+   <div class="it" style="cursor:pointer" onclick="toast('Pedido registrado · protocolo enviado por e-mail')"><span>🔒 Meus dados (LGPD)<small class="sub" style="display:block">Baixar uma cópia ou pedir exclusão</small></span>${I.chev}</div>
+   <div class="it" onclick="go('cancel')" style="cursor:pointer;color:var(--bad)"><span>Cancelar serviço</span>${I.chev}</div>
+  </div></div>
+  <div class="card"><h4>Outros serviços Megalink</h4><div class="list">
+   <div class="it" style="cursor:pointer" onclick="toast('Abrindo Megalink TV · ${MEGA.tv}')"><span>📺 Megalink TV<small class="sub" style="display:block">${MEGA.tv}</small></span>${I.chev}</div>
+   <div class="it"><span>☎️ Telefonia (empresas)<small class="sub" style="display:block">PABX virtual e gravação de ligações</small></span>${I.chev}</div>
+  </div></div>
+  <button class="btn ghost" onclick="S.logged=false;S.stack=[];S.tab='home';render()">Sair</button></div>`},
+
+pagarcpf(){return `${topbar('Pagar fatura')}<div class="pad">
+  <div class="card"><h4>Pague sem fazer login</h4><p class="sub">Só com o CPF ou CNPJ do titular.</p>
+   <div class="field"><label>CPF ou CNPJ</label><input id="pcpf" inputmode="numeric" value="123.456.789-09"></div>
+   <button class="btn" onclick="$('#pres').hidden=false">Buscar faturas</button></div>
+  <div id="pres" hidden><div class="card"><div style="display:flex;justify-content:space-between"><h4>Dezembro · W•••••• R.</h4><span class="pill warn">Vence 10/12</span></div><div class="big">${fmt(119.90)}</div>
+   <div class="safe"><span>🛡️</span><div><b>Beneficiário: ${MEGA.razao}</b><br>CNPJ ${MEGA.cnpj}</div></div>
+   <button class="btn" onclick="toast('Código PIX copiado')">Copiar código PIX</button><button class="btn ghost" onclick="toast('Código de barras copiado')">Copiar código de barras</button></div>
+   <p class="thin">Por segurança, mostramos só o primeiro nome do titular.</p></div>
+ </div>`},
+
+cobertura(){return `${topbar(S.logged?'Mudança de endereço':'Consultar cobertura')}<div class="pad">
+  <div class="card"><h4>${S.logged?'Vai se mudar? Leve a Megalink com você':'A Megalink atende meu endereço?'}</h4>
+   <div class="field"><label>CEP</label><input id="cep" inputmode="numeric" placeholder="00000-000" value="13201-000"></div>
+   <button class="btn" onclick="cepCheck()">Consultar</button><div id="cepres" style="margin-top:10px"></div></div>
+  <div class="card"><h4>Cidades atendidas (${MEGA.cidades.length})</h4><p style="font-size:13px;line-height:1.6;color:#33435a">${MEGA.cidades.join(' · ')}</p></div>
+ </div>`},
+
+speed(){return `${topbar('Teste de velocidade')}<div class="pad">
+  <div class="card" style="text-align:center;padding:22px">
+   <div id="spg" style="font-size:54px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums">—</div><p class="sub" id="spl">Mbps</p>
+   <div class="speed" style="margin-top:14px"><div><b id="spd">—</b><span>Download</span></div><div><b id="spu">—</b><span>Upload</span></div><div><b id="spp">—</b><span>Latência (ms)</span></div></div>
+   <button class="btn" id="spb" onclick="runSpeed()">Iniciar teste</button></div>
+  <div id="spr"></div>
+  <div class="card"><h4>Entenda o resultado</h4><p style="font-size:13px;line-height:1.55;color:#33435a">O teste mede a velocidade <b>neste celular</b>. No Wi-Fi, ela depende da distância até o roteador, das paredes e do próprio aparelho. Para medir o plano inteiro (${S.plan}), use um computador com cabo de rede.</p></div>
+ </div>`},
+
+sobre(){return `${topbar('Sobre a Megalink')}<div class="pad">
+  <div class="card" style="text-align:center;padding:22px">${LOGO(44)}<p class="sub" style="margin-top:10px">Internet fibra óptica e TV para sua casa e sua empresa em Jundiaí e região.</p></div>
+  <div class="card"><h4>Fale com a gente</h4><div class="list">
+   <div class="it"><span>💬 WhatsApp</span><b>${MEGA.wpp}</b></div>
+   <div class="it"><span>🌐 Site</span><span>${MEGA.site}</span></div>
+   <div class="it"><span>📷 Instagram</span><span>${MEGA.insta}</span></div>
+   <div class="it"><span>👍 Facebook</span><span>/megalink.online</span></div>
+   <div class="it"><span>💼 LinkedIn</span><span>/megalink-online</span></div>
+  </div></div>
+  <div class="card"><h4>Cidades atendidas (${MEGA.cidades.length})</h4><p style="font-size:14px;line-height:1.6;color:#33435a">${MEGA.cidades.join(' · ')}</p></div>
+  <div class="card"><h4>Empresa</h4><p style="font-size:13px;line-height:1.6;color:#33435a"><b>${MEGA.razao}</b><br>CNPJ ${MEGA.cnpj}<br>Matriz: ${MEGA.matriz}<br>Filial: ${MEGA.filial}</p></div>
+  <div class="card"><h4>Nosso compromisso</h4><p style="font-size:14px;line-height:1.6;color:#33435a">Conquistar e manter a confiança dos nossos clientes com um serviço de qualidade, estável e amplamente disponível. <b>Nós ouvimos e resolvemos com excelência.</b></p></div>
+ </div>`},
+
+contratar(){
+  const planos=[['700 Mega','Internet fibra para a casa toda'],['1 Giga','Para home office, jogos e 4K']];
+  const tv=[['TV Standard','Infantil, filmes e séries, esportes e notícias'],['TV Plus','Mais canais para a família'],['TV Premium','O melhor da TV do Brasil e do mundo']];
+  const emp=[['Empresas 600 Mega',''],['Empresas 1 Giga',''],['Link dedicado','Internet exclusiva e estável'],['Telefonia','PABX virtual e gravação de ligações'],['Lan to Lan','Integra as filiais da sua empresa']];
+  const blk=(t,arr)=>`<div class="card"><h4>${t}</h4><div class="list">${arr.map(x=>`<div class="it"><span><b>${x[0]}</b>${x[1]?`<small class="sub" style="display:block">${x[1]}</small>`:''}</span><button class="pill info" onclick="toast('Abrindo WhatsApp ${MEGA.wpp}')">Assine já</button></div>`).join('')}</div></div>`;
+  return `<div style="height:52px"></div><div class="pad">
+  <button class="linkbtn" onclick="S.stack=[];render()">‹ Voltar ao login</button>
+  <div style="text-align:center">${LOGO(40)}<p style="font-size:18px;font-weight:700;margin-top:10px">Conexão via fibra que não trava</p><p class="sub">Internet rápida e confiável · Suporte amigável e sempre disponível</p></div>
+  <button class="btn ghost" onclick="go('cobertura')">📍 A Megalink atende meu endereço?</button>
+  ${blk('Internet para casa',planos)}${blk('TV',tv)}${blk('Para empresas',emp)}
+  <div class="card"><h4>Atendemos ${MEGA.cidades.length} cidades</h4><p style="font-size:13px;line-height:1.6;color:#33435a">${MEGA.cidades.join(' · ')}</p></div>
+  <button class="btn" style="background:var(--gold);color:var(--navy-deep)" onclick="toast('Abrindo WhatsApp ${MEGA.wpp}')">Assine agora · WhatsApp ${MEGA.wpp}</button>
+ </div>`},
+
+dados(){const n=[['venc','Fatura chegando','3 dias antes do vencimento'],['falha','Falha ou manutenção no meu bairro','Com previsão de volta'],['voltou','A internet voltou','Assim que a falha terminar'],['tec','Visita técnica','Confirmação de data e horário'],['oferta','Ofertas e novidades','No máximo 1 por mês']];
+  return `${topbar('Contato e avisos')}<div class="pad">
+  <div class="card"><h4>Onde avisamos você</h4>
+   <div class="field"><label>Celular (WhatsApp)</label><input id="tel" value="${S.phone}"></div>
+   <div class="field"><label>E-mail</label><input id="mail" value="${S.email}"></div>
+   <button class="btn" onclick="S.phone=$('#tel').value;S.email=$('#mail').value;toast('Dados atualizados')">Salvar</button></div>
+  <div class="card"><h4>Segurança</h4><div class="dev"><div class="t">Entrar com digital ou rosto<small>Sem digitar a senha toda vez</small></div><button class="toggle ${S.bio?'on':''}" onclick="S.bio=!S.bio;this.classList.toggle('on');toast(S.bio?'Digital ou rosto ativado':'Digital ou rosto desativado')"></button></div></div>
+  <div class="card"><h4>Notificações no celular</h4>${n.map(x=>`<div class="dev"><div class="t">${x[1]}<small>${x[2]}</small></div><button class="toggle ${S.notif[x[0]]?'on':''}" onclick="S.notif['${x[0]}']=!S.notif['${x[0]}'];this.classList.toggle('on')"></button></div>`).join('')}</div></div>`},
+
+upgrade(){
+  const pl=[['500 Mega',99.90,'Para navegar e assistir em HD'],['700 Mega',119.90,'Para a casa toda conectada'],['1 Giga',139.90,'Ideal para home office e 4K'],['1 Giga + Wi-Fi Mesh',169.90,'Sinal forte em todos os cômodos']].filter(p=>p[1]>=S.price);
+  return `${topbar('Mudar de plano')}<div class="pad">${pl.map(p=>{const cur=p[0]===S.plan;return `<div class="card" style="${cur?'opacity:.6':''}"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">${p[0]}</b><b>${fmt(p[1])}</b></div><p class="sub">${cur?'Seu plano atual':p[2]+' · + '+fmt(p[1]-S.price)+'/mês'}</p>${cur?'':`<button class="btn sm" onclick="pedirPlano('${p[0]}',${p[1]})">Contratar agora</button>`}</div>`}).join('')}
+  <p class="sub" style="text-align:center">Antes de ativar, você confirma o novo contrato. Sem nova fidelidade e sem visita técnica.</p></div>`},
+
+cancel(){return `${topbar('Cancelar serviço')}<div class="pad">
+  <div class="card"><b style="font-size:16px">Sentiremos sua falta 😕</b><p class="sub" style="margin-top:4px">Conta pra gente o motivo — talvez dê para resolver agora:</p></div>
+  ${RET.map((r,i)=>`<button class="cat" onclick="retainIdx(${i})"><span class="e">${r[2]}</span><span style="flex:1">${r[3]}</span>${I.chev}</button>`).join('')}
+  </div>`},
+
+aceite(){
+  const novo=S.scenario==='contrato', ch=S.change, app=ch&&ch.origem==='app';
+  const info=novo?'<b>Bem-vindo à Megalink!</b> Para liberar seu acesso, leia e aceite o contrato. Leva 1 minuto.'
+    : app?'<b>Você pediu a troca de plano.</b> Confirme o novo contrato para ativar. Leva 1 minuto.'
+    : '<b>Por que estou vendo isso?</b> Seu plano foi alterado (pedido feito na loja ou no atendimento). Toda alteração de plano precisa do seu aceite.';
+  const lock=app?'🔒 O novo plano é ativado depois do aceite.':'🔒 O acesso ao app é liberado depois do aceite.';
+  const muda=ch?`<div class="chg"><b>O que muda</b><div class="list" style="margin-top:4px">
+     <div class="it"><span>Plano</span><span><s class="sub">${ch.from.plan}</s> → <b>${ch.to.plan}</b></span></div>
+     <div class="it"><span>Mensalidade</span><span><s class="sub">${fmt(ch.from.price)}</s> → <b>${fmt(ch.to.price)}</b></span></div>
+     <div class="it"><span>Vencimento</span><span>continua dia ${S.vencDay}</span></div>
+     <div class="it"><span>Fidelidade</span><span>continua até 10/03/2027</span></div>
+     <div class="it"><span>Ativação</span><span>em até 10 minutos</span></div></div></div>`:'';
+  return `<div style="height:52px"></div><div class="pad" style="padding-bottom:8px">
+   <div><span class="ctag">🕓 Aguardando o seu aceite</span>
+   <div class="ctitle">${ch?'Alteração de plano':'Contrato de Prestação do Serviço de Internet'}</div><p class="sub">${ch?'Aditivo ao contrato nº 28954':'Versão 3.0'} · novembro de 2026</p></div>
+   <div class="cinfo">${ICI}<div>${info}<div style="margin-top:6px;font-weight:600;color:var(--navy)">${lock}</div></div></div>
+   ${muda}
+   ${contratoBody()}
+  </div>
+  <div class="abar">
+   <label><input type="checkbox" id="ack" onchange="$('#acc').disabled=!this.checked;$('#acc').style.opacity=this.checked?1:.45"> Li e concordo com este documento.</label>
+   <button class="btn" id="acc" disabled style="opacity:.45;margin-top:0" onclick="aceitar()">${app?'Aceitar e ativar novo plano':'Aceitar e continuar'}</button>
+   <div style="display:flex;justify-content:space-between;font-size:13px"><button class="linkbtn" style="font-size:13px" onclick="whats('Atendimento','Dúvida sobre o contrato')">Tenho dúvidas sobre o contrato</button>${app?`<button class="linkbtn" style="font-size:13px;color:var(--muted)" onclick="S.pending=false;S.change=null;S.tab='conta';render();toast('Troca de plano cancelada')">Desistir da troca</button>`:`<button class="linkbtn" style="font-size:13px;color:var(--muted)" onclick="S.logged=false;render()">Sair</button>`}</div>
+  </div>`},
+
+contrato(){
+  return `${topbar('Contrato')}<div class="pad">
+   <div><span class="ctag ok">✔ Aceito em ${S.accepted.at}</span>
+   <div class="ctitle">Contrato de Prestação do Serviço de Internet</div><p class="sub">Versão ${S.accepted.v} · contrato nº 28954</p></div>
+   ${contratoBody(false)}
+   <div class="card"><h4>Histórico de versões</h4><div class="list">
+    <div class="it"><span>Versão ${S.accepted.v}</span><span class="sub">aceita em ${S.accepted.at.split(' ·')[0]}</span></div>
+    ${S.accepted.v!=='2.1'?'<div class="it"><span>Versão 2.1</span><span class="sub">aceita em 10/03/2026</span></div>':''}
+   </div></div>
+  </div>`},
+
+desbloqueio(){return `${topbar('Desbloqueio')}<div class="pad">
+  <div class="card" style="text-align:center"><div style="font-size:44px">🔓</div><b style="font-size:18px">Desbloqueio de confiança</b><p class="sub" style="margin-top:6px">Sua internet volta em até 2 minutos e fica liberada por <b>3 dias</b>. Pague nesse prazo para não ser bloqueado de novo.</p>
+  <button class="btn okb" onclick="S.scenario='normal';S.stack=[];S.tab='fatura';render();toast('Internet liberada até 03/12')">Liberar minha internet</button></div>
+  <div class="card"><b>Melhor ainda: pague agora com PIX</b><p class="sub">O pagamento é reconhecido na hora e o desbloqueio é definitivo.</p><button class="btn" onclick="S.scenario='normal';S.stack=[];S.tab='fatura';render()">Pagar ${fmt(amt())}</button></div>
+  <button class="btn ghost" onclick="jaPaguei()">Já paguei e continuo bloqueado</button></div>`}
+};
+
+function payBody(i){
+  if(i===0) return `${qr()}<div class="code">00020126580014BR.GOV.BCB.PIX0136megalink-cobranca-28954-112026520400005303986540511990</div><div class="safe"><span>🛡️</span><div><b>Beneficiário: ${MEGA.razao}</b><br>CNPJ ${MEGA.cnpj}. Confira sempre antes de pagar. A Megalink nunca pede senha por telefone ou WhatsApp.</div></div><button class="btn" onclick="pixPaid()">Copiar código PIX</button><p class="sub" style="text-align:center;margin-top:8px">Pagou? Você recebe a confirmação aqui em segundos.</p>`;
+  if(i===1) return `<div class="code" style="margin-top:14px;font-size:13px">34191.79001 01043.510047 91020.150008 8 99870000011990</div><button class="btn" onclick="toast('Código de barras copiado')">Copiar código de barras</button><button class="btn ghost" onclick="toast('Boleto em PDF baixado')">Baixar boleto PDF</button>`;
+  return `<div class="field"><label>Cartão de crédito</label><input placeholder="0000 0000 0000 0000"></div><label style="display:flex;gap:8px;margin-top:10px;font-size:13px"><input type="checkbox" checked> Cobrar automaticamente todo mês</label><button class="btn" onclick="toast('Pagamento aprovado')">Pagar ${fmt(amt())}</button>`;
+}
+function paySeg(i){$('#pseg').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#pbody').innerHTML=payBody(i)}
+
+function runDiag(){
+  const off=S.scenario==='offline', man=S.scenario==='manut';
+  const steps=[['Rede Megalink no seu bairro',man?'bad':'ok'],['Sinal da fibra até sua casa',off?'bad':'ok'],['Seu roteador (ONU)',off?'bad':'ok'],['Navegação na internet','ok']];
+  const el=$('#steps');let i=0;
+  let done=false;const draw=()=>{el.innerHTML=steps.map((s,j)=>`<div class="step" style="${done&&j>=i?'opacity:.4':''}"><span class="st ${j<i?s[1]:(j===i&&!done?'run':'')}">${j<i?(s[1]==='ok'?'✓':'✕'):''}</span><span style="flex:1">${s[0]}</span></div>`).join('')};
+  draw();
+  const tick=setInterval(()=>{
+    if(!document.body.contains(el)){clearInterval(tick);return}
+    i++;draw();
+    const failed=steps.slice(0,i).find(s=>s[1]==='bad');
+    if(failed||i>=steps.length){clearInterval(tick);done=true;draw();
+      const r=$('#dres');
+      if(man) r.innerHTML=`<div class="alert info" style="margin-top:8px"><span class="ic">🛠️</span><div><b>Não é com você</b>Há uma manutenção no seu bairro, previsão 16:30. Avisaremos quando normalizar.</div></div>`;
+      else if(off) r.innerHTML=`<div class="alert warn" style="margin-top:8px"><span class="ic">🔌</span><div><b>Seu roteador não responde</b>Confira se está ligado na tomada. Se as luzes estiverem acesas, reinicie o roteador (o celular precisa estar no Wi-Fi de casa) ou tire da tomada por 30 segundos.</div></div><button class="btn" onclick="reboot()">Reiniciar o roteador</button><button class="btn ghost" onclick="contato('Suporte técnico','Sem internet')">Não resolveu: preciso de contato</button>`;
+      else {r.innerHTML=`<div class="alert" style="background:var(--ok-bg);color:#0b5e30;margin-top:8px"><span class="ic">✅</span><div><b>Sua conexão está perfeita</b>Se algum aparelho está lento, o problema provavelmente é o alcance do Wi-Fi.</div></div><button class="btn ghost" onclick="reboot()">Reiniciar roteador mesmo assim</button>`;$('#speedc').style.display='block'}
+    }
+  },700);
+}
+function reboot(){toast('Reiniciando… volta em ~2 min');setTimeout(()=>{if(S.scenario==='offline'){S.scenario='normal';S.stack=[];render();toast('Conexão restabelecida ✔')}},1800)}
+const RET=[['Lento','Vamos testar sua conexão e, se for preciso, mandar um técnico sem custo.','🐢','Internet lenta / instável'],['Preço','Temos uma oferta exclusiva: 3 meses com 30% de desconto.','💸','Está caro'],['Mudança','Atendemos o novo endereço? Verifique e leve seu plano junto.','🚚','Vou me mudar'],['Outro','','✋','Outro motivo']];
+function retainIdx(i){retain(RET[i][0],RET[i][1])}
+function retain(k,msg){
+  const bg=document.createElement('div');bg.className='sheet-bg';
+  bg.innerHTML=`<div class="sheet"><h3>${msg?'Antes de cancelar…':'Confirmar cancelamento'}</h3><p class="sub">${msg||'Seu serviço será encerrado. Você receberá o protocolo e o comprovante por e-mail.'}</p>
+   ${msg?`<button class="btn okb" id="r1">Quero essa opção</button>`:''}<button class="btn ${msg?'ghost':'danger'}" id="r2">${msg?'Continuar cancelamento':'Confirmar cancelamento'}</button><button class="btn ghost" id="r3">Voltar</button></div>`;
+  $('#screen').appendChild(bg);
+  const close=()=>bg.remove();
+  bg.onclick=e=>{if(e.target===bg)close()};
+  if(msg)bg.querySelector('#r1').onclick=()=>{close();if(k==='Lento'){go('diag')}else{toast('Oferta aplicada! Obrigado por ficar 💙');S.stack=[];render()}};
+  bg.querySelector('#r2').onclick=()=>{close();if(msg){retain('Outro','')}else{toast('Cancelamento registrado · protocolo 2026113009911')}};
+  bg.querySelector('#r3').onclick=close;
+}
+$('#plogo').innerHTML=LOGO(34);
+const S0=JSON.parse(JSON.stringify(S));
+function limpaOverlays(){document.querySelectorAll('.sheet-bg,.banner,#pnl').forEach(e=>e.remove())}
+function resetDemo(){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(S0)));limpaOverlays();$('#screen').classList.remove('bigtxt');}
+const base=(extra)=>{resetDemo();S.pending=false;S.logged=true;S.scenario='normal';S.onboarded=true;S.tab='home';S.stack=[];if(extra)extra()};
+const TOUR=[
+ {t:'Primeiro acesso',d:'O cliente entra com o usuário e a senha enviados pela Megalink. Há atalhos para pagar sem login e para quem quer contratar.',go:()=>{resetDemo();}},
+ {t:'Aceite de contrato',d:'No 1º acesso e em toda alteração de plano, o contrato é a primeira tela. Resumo simples, documento completo e registro do aceite.',go:()=>{resetDemo();S.logged=true;}},
+ {t:'Tela inicial inteligente',d:'Status da conexão, fatura com PIX, busca e atalhos para o que mais gera contato.',go:()=>base()},
+ {t:'Pagar com PIX',d:'O mesmo PIX que o MK já gera, com QR Code e copia e cola. Beneficiário e CNPJ na tela, contra golpe.',go:()=>base(()=>{S.tab='fatura'})},
+ {t:'Cliente bloqueado',d:'A tela inicial mostra o bloqueio e o desbloqueio de confiança em 1 toque, com o PIX logo abaixo.',go:()=>base(()=>{S.scenario='vencida'})},
+ {t:'Falha no bairro',d:'O cliente vê a falha e a previsão sem ligar. Em instantes chega a notificação "Sua internet voltou".',go:()=>{base(()=>{S.scenario='manut'});setTimeout(()=>banner('voltou'),2500)}},
+ {t:'Sem internet',d:'O app testa a conexão e orienta: reiniciar o roteador ou pedir contato, já dizendo que o teste foi feito.',go:()=>base(()=>{S.scenario='offline';S.stack=['diag']})},
+ {t:'Trocar o Wi-Fi em casa',d:'Com o celular no Wi-Fi de casa, o cliente troca o nome e a senha do roteador e vê os aparelhos conectados.',go:()=>base(()=>{S.tab='wifi'})},
+ {t:'Preciso de contato',d:'O cliente não abre chamado: explica o problema, escolhe como quer o retorno e a equipe entra em contato.',go:()=>base(()=>{S.tab='suporte';S.stack=['contato'];S.cctx={dep:'Suporte técnico',assunto:'O técnico não veio'}})},
+ {t:'Painel interno da Megalink',d:'O NOC publica avisos de falha, a equipe trata os pedidos de contato e a diretoria acompanha os resultados.',go:()=>{base();setTimeout(painel,50)}},
+ {t:'Notificações no celular',d:'O que só um app faz: avisos na tela do celular e o ícone da Megalink. Toque numa notificação.',go:()=>base(()=>{S.lockView=true})}
+];
+S.tourI=-1;
+function tourGo(i){if(i<0||i>=TOUR.length)return;const keep=i;TOUR[i].go();S.tourI=keep;render();renderTour();closeDemo()}
+function renderTour(){const el=$('#tour');const tb=$('#tourbar');const i=S.tourI;
+  if(i<0){el.innerHTML=`<span class="tt">Apresentação guiada</span><p>${TOUR.length} passos com o essencial do app, na ordem certa para mostrar aos donos.</p><div class="tb"><button class="pri" onclick="tourGo(0)">▶ Começar</button></div><button class="reset" onclick="resetDemo();S.tourI=-1;render();renderTour();closeDemo()">Reiniciar demonstração</button>`;tb.hidden=true;return}
+  const st=TOUR[i];
+  el.innerHTML=`<span class="tt">Passo ${i+1} de ${TOUR.length}</span><div class="dots">${TOUR.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><h3>${st.t}</h3><p>${st.d}</p>
+   <div class="tb"><button onclick="tourGo(${i-1})" ${i===0?'disabled style="opacity:.4"':''}>◀ Anterior</button><button class="pri" onclick="${i===TOUR.length-1?'S.tourI=-1;renderTour()':'tourGo('+(i+1)+')'}">${i===TOUR.length-1?'Concluir':'Próximo ▶'}</button></div>
+   <button class="reset" onclick="resetDemo();S.tourI=-1;render();renderTour();closeDemo()">Sair da apresentação e reiniciar</button>`;
+  tb.hidden=false;tb.innerHTML=`<button onclick="tourGo(${i-1})" aria-label="Passo anterior">◀</button><span>${i+1}/${TOUR.length} · ${st.t}</span><button onclick="${i===TOUR.length-1?'S.tourI=-1;renderTour()':'tourGo('+(i+1)+')'}" aria-label="Próximo passo">▶</button>`}
+const isMobile=()=>matchMedia('(max-width:600px)').matches;
+function openDemo(){const b=$('#drawerbody');b.appendChild($('#pleft'));b.appendChild($('#pright'));$('#drawer').hidden=false}
+function closeDemo(){const d=$('#drawer');if(d.hidden)return;const w=document.querySelector('.wrap');w.insertBefore($('#pleft'),w.firstChild);w.appendChild($('#pright'));d.hidden=true}
+$('#drawer').onclick=e=>{if(e.target.id==='drawer')closeDemo()};
+document.addEventListener('click',e=>{const b=e.target.closest('.panel .scen button');if(!b)return;if(S.tourI>=0){S.tourI=-1;setTimeout(renderTour,0)}if(b.closest('#drawerbody'))setTimeout(closeDemo,60)},true);
+render();renderTour();
+</script>
+</body>
+</html>
