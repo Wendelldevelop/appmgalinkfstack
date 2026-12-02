@@ -4,8 +4,10 @@ Protótipo navegável do novo app do cliente da Megalink (internet fibra em Jund
 Não é o app oficial: os dados são simulados.
 
 ## Como abrir
-- **Computador:** abra o `index.html` no Chrome ou no Edge.
-- **Celular:** publique a pasta na Vercel (ou outro host estático) e abra o link. O app ocupa a tela inteira e o botão **☰ Demo** abre os controles.
+- **Vercel ou v0:** é um projeto Next.js. A página inicial abre o protótipo em tela cheia.
+- **Local:** `npm install` e `npm run dev`, depois abra http://localhost:3000.
+- **Sem instalar nada:** abra `public/prototipo.html` direto no Chrome ou no Edge.
+- **Celular:** o app ocupa a tela inteira e o botão **☰ Demo** abre os controles.
 
 ## O que tem
 - **Apresentação guiada** em 11 passos (painel da esquerda, botão “Começar”).
